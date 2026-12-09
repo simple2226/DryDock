@@ -1,6 +1,6 @@
 # T096 — Public evals page
 Spec: specs/08-api-web-ops.md (REQ-WEB-011)
-Depends on: T064, T090
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/Evals.tsx

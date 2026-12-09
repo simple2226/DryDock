@@ -1,6 +1,6 @@
 # T103 — JSON logs with request, scan and job ids; Sentry
 Spec: specs/08-api-web-ops.md (REQ-OPS-006, REQ-OPS-007)
-Depends on: T001
+Depends on: T004
 Track: ops
 Model/effort: sonnet/medium
 Touches: packages/common/drydock_common/logging.py, packages/common/drydock_common/sentry.py

@@ -1,6 +1,6 @@
 # T094 — Finding detail: evidence, diff viewer, verification and patch download
 Spec: specs/08-api-web-ops.md (REQ-WEB-004); specs/00-product.md (REQ-PRD-006, REQ-PRD-007)
-Depends on: T075, T093
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/FindingDetail.tsx, apps/web/src/components/DiffViewer.tsx

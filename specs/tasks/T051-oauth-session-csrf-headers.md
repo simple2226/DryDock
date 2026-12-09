@@ -1,6 +1,6 @@
 # T051 — GitHub OAuth, sessions, CSRF and security headers
 Spec: specs/08-api-web-ops.md (REQ-API-001); specs/07-security.md (REQ-SEC-007, REQ-SEC-008, REQ-SEC-009, REQ-SEC-012); specs/02-contracts/openapi.yaml
-Depends on: T050, T003
+Depends on: T004, T050
 Track: platform
 Model/effort: opus/medium
 Touches: apps/api/drydock_api/auth/, apps/api/drydock_api/middleware/, apps/api/tests/auth/

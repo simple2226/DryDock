@@ -75,9 +75,9 @@ Source: `specs/_seed.md` §9, §1.7, §14. The benchmark is the product's eviden
 - **REQ-EVAL-030** — Results are stored in `eval_runs` and in `evals/report.md`. The public `/evals` page shows the latest full run with its git SHA (REQ-WEB-011).
 
 ## Test database
-- **REQ-EVAL-031** — Bench tests use `mongomock-motor`, so eval containers run with `--network none`.
-  *Why:* seed §9.1. Verified during research: `mongomock-motor` is a mock of Motor's `AsyncIOMotorClient`, not of PyMongo's `AsyncMongoClient`. Seed §2 chooses PyMongo's async API for the app. The bench therefore needs either a PyMongo-compatible in-memory fake behind the same repository interface, or the fallback below.
-  *Verify:* T033 acceptance: the bench suite passes against the chosen fake. If it does not, the fallback applies.
+- **REQ-EVAL-031** — vulnshop's tests run on `mongomock-motor`, so eval containers run with `--network none`.
+  *Why:* vulnshop deliberately uses Motor (`AsyncIOMotorClient`), because Emergent-generated apps use Motor. `mongomock-motor` mocks that client, so it fits the bench. DryDock's own code uses PyMongo's `AsyncMongoClient` (REQ-ARCH-013) and is not run in eval containers; its tests use a MongoDB service container in CI.
+  *Verify:* T033 acceptance: the vulnshop suite passes on `mongomock-motor` through the Motor client.
 - **REQ-EVAL-032** — Fallback (seed §9.1): a Mongo service container on an internal Docker network with no egress. Invoked if REQ-EVAL-031 fails.
   *Verify:* ADR-014 records which path was taken and why.
 

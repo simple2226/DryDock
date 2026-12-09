@@ -1,6 +1,6 @@
 # T038 — Fixture secret templating
 Spec: specs/06-evals.md (REQ-EVAL-010); docs/decisions/ADR-013-holdout-and-fixture-secrets.md
-Depends on: T030
+Depends on: T004, T030
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/render_secrets.py, bench/vulnshop/**/*.tmpl (or placeholder form in place)

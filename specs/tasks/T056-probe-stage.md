@@ -1,6 +1,6 @@
 # T056 — Probe stage (OpenAPI-driven checks, CORS reflection)
 Spec: specs/03-engine.md (REQ-ENG-017 live part, REQ-ENG-024); specs/07-security.md (REQ-SEC-002); seed §5
-Depends on: T054, T052, T053
+Depends on: T004, T054
 Track: platform
 Model/effort: opus/medium
 Touches: packages/probe/drydock_probe/checks/, apps/worker/drydock_worker/stages/probe.py, apps/worker/tests/stages/test_probe.py

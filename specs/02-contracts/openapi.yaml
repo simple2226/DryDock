@@ -142,9 +142,8 @@ components:
       properties:
         id: { type: string }
         finding_id: { type: string }
-        status: { enum: [queued, running, paused, done, failed, dead] }
+        status: { enum: [queued, running, done, failed, dead] }
         outcome: { enum: [verified, gave_up, schema_invalid, pending] }
-        approval: { type: boolean, default: false }
         attempts:
           type: array
           items:
@@ -308,14 +307,6 @@ paths:
       parameters:
         - { $ref: "#/components/parameters/CsrfHeader" }
         - { $ref: "#/components/parameters/IdempotencyKey" }
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                approval: { type: boolean, default: false }
       responses:
         "202": { description: Fix job queued., content: { application/json: { schema: { $ref: "#/components/schemas/FixJob" } } } }
         "409": { $ref: "#/components/responses/Problem" }

@@ -1,6 +1,6 @@
 # T032 — Clean twin: vulnshop-clean
 Spec: specs/06-evals.md (REQ-EVAL-002); seed §9.1
-Depends on: T030
+Depends on: T004, T030
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/vulnshop-clean/

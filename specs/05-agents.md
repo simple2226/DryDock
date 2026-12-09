@@ -56,10 +56,6 @@ Graph: `plan → gather_context → propose_patch → verify → (pass) finalize
 - **REQ-AGT-018** — The checkpointer is MongoDB, `thread_id = fix_job_id`. A worker crash mid-graph resumes from the last checkpoint.
   *Why:* resumable runs (seed §2). Uses `langgraph-checkpoint-mongodb`; the class name is confirmed against the installed package in T073's acceptance check.
   *Verify:* crash-injection test (kill after `propose_patch`, resume, assert same final outcome).
-- **REQ-AGT-019** — `interrupt()` is available at `finalize` for an approval flow. The MVP default does not pause; a fix job is created with `approval: true` to pause. Resuming uses `Command(resume=...)` on the same `thread_id`.
-  *Why:* seed §2 lists `interrupt()` for approval. The default is my choice; see the report.
-  *Verify:* test pauses with `approval: true` and resumes to `finalize`.
-
 ## Budgets and termination
 - **REQ-AGT-020** — Iterations: at most 3 `propose_patch` attempts. Tokens: at most 60,000 per job across all calls. Whichever is hit first ends the graph at `give_up`.
   *Verify:* test with a fake model that always fails; asserts exactly 3 attempts and `give_up`.

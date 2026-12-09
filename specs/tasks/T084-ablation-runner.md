@@ -1,6 +1,6 @@
 # T084 — Ablation runner
 Spec: specs/06-evals.md (REQ-EVAL-026, REQ-EVAL-027); seed §9.5
-Depends on: T082, T076, T085
+Depends on: T004, T076, T082, T085
 Track: evals
 Model/effort: opus/high
 Touches: bench/eval_fix/ablate.py, bench/tests/test_ablate.py, Makefile (target `eval-ablate`)

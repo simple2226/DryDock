@@ -1,6 +1,6 @@
 # T055 — Fetch stage (anonymous clone with caps)
 Spec: specs/07-security.md (REQ-SEC-003); specs/00-product.md (REQ-PRD-005 not affected); seed §3.1 step 1
-Depends on: T053, T004
+Depends on: T004
 Track: platform
 Model/effort: opus/medium
 Touches: apps/worker/drydock_worker/stages/fetch.py, apps/worker/tests/stages/test_fetch.py

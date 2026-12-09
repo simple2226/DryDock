@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Spec phase complete (Steps 1–5). Next: Wave 0 tasks (T001, T005), then T002–T004 to tag `contracts-v1`.
+Spec phase complete, with review amendments applied. Next: T001 (wave 0), then T002, T003 and T005 (wave 1), then T004 to tag `contracts-v1`.
 
 ## Done
 - [x] Step 1 — repo bootstrap
@@ -12,28 +12,27 @@ Spec phase complete (Steps 1–5). Next: Wave 0 tasks (T001, T005), then T002–
 - [x] Step 4 — 80 task files, index and waves in `specs/tasks/README.md` (commit `docs(tasks): v1`)
 
 ## Spec counts
-- REQs defined: 173 (PRD 15, ARCH 15, ENG 25, DSL 12, AGT 31, EVAL 32, SEC 14, API 11, WEB 11, OPS 7)
-- Every REQ cited by a task exists in the specs (checked by script; 168 cited, 0 undefined)
-- Tasks: 80 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency depth: 15 waves (0–14)
+- REQs defined: 172 (PRD 15, ARCH 15, ENG 25, DSL 12, AGT 30, EVAL 32, SEC 14, API 11, WEB 11, OPS 7). REQ-AGT-019 was removed with the approval interrupt.
+- Every REQ cited by a task exists in the specs (167 cited)
+- Tasks: 80 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency layers: 11 (0–10), down from 15 after the dependency review. Critical path: 11 tasks, T001 → T002 → T004 → T030 → T032 → T035 → T036 → T037 → T082 → T083 → T086. MVP: 75 of 80.
 
 ## In progress
 - Nothing. Spec phase is closed; implementation starts at Wave 0.
 
 ## Blocked / open questions
-- **Bench database (T033, ADR-014):** `mongomock-motor` mocks Motor's client, but the app uses PyMongo's `AsyncMongoClient`. Acceptance decides; fallback is a Mongo container with no egress.
+- **Bench database (T033, ADR-014):** resolved in review. vulnshop uses Motor on purpose, so `mongomock-motor` fits. T033 still has to confirm it runs the suite; the fallback is a Mongo container with no egress.
 - **LangGraph checkpointer class name (T073):** `langgraph-checkpoint-mongodb` is not verified against an installed package. Confirm before coding.
 - **DD-BUNDLE has no mutation template** (REQ-EVAL-008). Seeded cases only. Decide whether to add one.
-- **Status vs lifecycle:** `Finding.status` (`likely|confirmed|dismissed`, classification) and `Finding.state` (lifecycle) are separate fields. Documented in `02-contracts/mongo-schemas.md`; flagged here because the seed uses "dismissed" in both.
 - **Deadline:** Thursday 10 December 2026, 23:59 IST. One day from when the spec phase closed. Seed "build order when time is tight" applies: extra rules (T027–T029), DD-HEADERS/DOCS (T023) and triage (T076) come last.
 
 ## Assumptions made in the spec phase (not in the seed)
 - `llm_calls` TTL of 90 days (REQ-OPS-007). Seed names only the index.
 - Fix jobs store their patch in `jobs.result`. Seed does not name where patches are stored.
-- Interrupt for approval (REQ-AGT-019) is off by default and enabled per job with `approval: true`.
 - Session token and share token are stored hashed; share-token hashing and salting are the spec's choice.
 - Rate-limit and quota numbers beyond seed §10 are not added.
 - `Idempotency-Key` replays return the same scan id (REQ-API-003); the clamp for page size above 100 is a choice (REQ-API-010).
 - Waves are dependency layers computed from the `Depends on:` lines, not the seed's "wave 0 = scaffolding + contracts" label. Wave 0 holds only T001; T004 (`contracts-v1`) is in wave 2.
+- Dependency rule (review amendment): a task depends on another only when its code or tests import, call or run that task's implementation or data. Code that targets the contract depends on T004 only. Details and cross-track edges are in `specs/tasks/README.md`.
 
 ## Decisions (one line each, link the ADR)
 - Detection is deterministic; LLM only for triage and fixes — [ADR-001](docs/decisions/ADR-001-deterministic-detection.md)
@@ -49,7 +48,8 @@ Spec phase complete (Steps 1–5). Next: Wave 0 tasks (T001, T005), then T002–
 - Model per role: Sonnet 5.5 fixes, Haiku 5.5 user triage, Gemini bench only — [ADR-011](docs/decisions/ADR-011-model-per-role.md)
 - AI opt-in; no free tier for user code in production — [ADR-012](docs/decisions/ADR-012-ai-opt-in-and-free-tier-policy.md)
 - Holdout and fixture secrets — [ADR-013](docs/decisions/ADR-013-holdout-and-fixture-secrets.md)
-- Bench test database — [ADR-014](docs/decisions/ADR-014-bench-test-database.md)
+- Bench test database: vulnshop on mongomock-motor (Motor), DryDock on PyMongo — [ADR-014](docs/decisions/ADR-014-bench-test-database.md)
+- Spec-phase choices: llm_calls 90-day TTL, patches in jobs.result, page size clamp, status vs state — [ADR-016](docs/decisions/ADR-016-spec-phase-choices.md)
 - Railway API and worker, Vercel web — [ADR-015](docs/decisions/ADR-015-railway-vercel-hosting.md)
 
 ## Session log

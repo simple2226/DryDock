@@ -1,6 +1,6 @@
 # T026 — Config precedence across default, file and UI
 Spec: specs/04-config-dsl.md (REQ-DSL-003)
-Depends on: T024, T025
+Depends on: T004, T024, T025
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/config/merge.py, packages/engine/tests/config/

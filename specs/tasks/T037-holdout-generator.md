@@ -1,6 +1,6 @@
 # T037 — Holdout generator and access denial
 Spec: specs/06-evals.md (REQ-EVAL-009); docs/decisions/ADR-013-holdout-and-fixture-secrets.md
-Depends on: T036
+Depends on: T004, T035, T036
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/holdout_gen.py, .claude/settings.json (deny rule already from T005), .gitignore

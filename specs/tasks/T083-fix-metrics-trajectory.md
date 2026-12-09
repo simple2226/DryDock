@@ -1,6 +1,6 @@
 # T083 — Fix-eval metrics and trajectory logging
 Spec: specs/06-evals.md (REQ-EVAL-019 to REQ-EVAL-023)
-Depends on: T082
+Depends on: T004, T082
 Track: evals
 Model/effort: opus/high
 Touches: bench/eval_fix/metrics.py, bench/tests/test_fix_metrics.py

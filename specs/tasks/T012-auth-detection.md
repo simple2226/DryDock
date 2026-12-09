@@ -1,6 +1,6 @@
 # T012 — Auth dependency detection
 Spec: specs/03-engine.md (REQ-ENG-007, REQ-ENG-008); specs/04-config-dsl.md (REQ-DSL-001 for `auth_dependencies`)
-Depends on: T010
+Depends on: T004, T010
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/auth.py, packages/engine/tests/auth/

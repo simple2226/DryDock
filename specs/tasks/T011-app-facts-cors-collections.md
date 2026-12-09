@@ -1,6 +1,6 @@
 # T011 — App-level facts: CORS, routers, Mongo collections
 Spec: specs/03-engine.md (REQ-ENG-006)
-Depends on: T010
+Depends on: T004, T010
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/indexer/app_facts.py, packages/engine/tests/indexer/

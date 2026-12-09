@@ -1,6 +1,6 @@
 # T064 — Public endpoints: evals, health and readiness
 Spec: specs/08-api-web-ops.md (REQ-API-007, REQ-API-008); specs/02-contracts/openapi.yaml
-Depends on: T050, T086
+Depends on: T004, T050
 Track: platform
 Model/effort: sonnet/medium
 Touches: apps/api/drydock_api/routes/public.py, apps/api/tests/public/

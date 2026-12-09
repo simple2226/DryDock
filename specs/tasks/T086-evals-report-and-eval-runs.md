@@ -1,6 +1,6 @@
 # T086 — Evals report and `eval_runs` storage
 Spec: specs/06-evals.md (REQ-EVAL-025, REQ-EVAL-030); specs/00-product.md (REQ-PRD-013); specs/08-api-web-ops.md (REQ-WEB-011)
-Depends on: T080, T083
+Depends on: T004, T080, T083
 Track: evals
 Model/effort: opus/high
 Touches: bench/report/, evals/report.md, apps/api/drydock_api/evals_store.py

@@ -1,6 +1,6 @@
 # T050 — Mongo client, repositories and index migrations
 Spec: specs/02-contracts/mongo-schemas.md; specs/01-architecture.md (REQ-ARCH-013, REQ-ARCH-015); specs/08-api-web-ops.md (REQ-OPS-007)
-Depends on: T001, T004
+Depends on: T004
 Track: platform
 Model/effort: opus/medium
 Touches: apps/api/drydock_api/db/, apps/api/drydock_api/migrations/, apps/api/tests/db/

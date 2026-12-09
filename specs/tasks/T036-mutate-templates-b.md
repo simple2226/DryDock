@@ -1,6 +1,6 @@
 # T036 — Mutation templates B and the ≥100 variant target
 Spec: specs/06-evals.md (REQ-EVAL-005, REQ-EVAL-006, REQ-EVAL-007)
-Depends on: T035
+Depends on: T004, T035
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/mutations/b_*.py, bench/tests/test_mutations_b.py, bench/mutate.py

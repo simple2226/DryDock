@@ -1,6 +1,6 @@
 # T091 — Sign-in and projects list pages
 Spec: specs/08-api-web-ops.md (REQ-WEB-001)
-Depends on: T090, T051
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/SignIn.tsx, apps/web/src/pages/Projects.tsx

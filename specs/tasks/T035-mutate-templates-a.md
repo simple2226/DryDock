@@ -1,6 +1,6 @@
 # T035 — Mutation templates A: AUTH-DROP, IDOR-DROP-OWNER, NOSQLI-RAWDICT, MASS-DUMP
 Spec: specs/06-evals.md (REQ-EVAL-005, REQ-EVAL-006, REQ-EVAL-007)
-Depends on: T032, T034
+Depends on: T004, T032
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/mutate.py, bench/mutations/a_*.py, bench/tests/test_mutations_a.py

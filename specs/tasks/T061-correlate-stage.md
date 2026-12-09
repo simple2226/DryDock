@@ -1,6 +1,6 @@
 # T061 — Correlate stage (confirmed vs likely)
 Spec: specs/00-product.md (REQ-PRD-004); seed §3.1 step 6
-Depends on: T056, T057, T014
+Depends on: T004, T056
 Track: platform
 Model/effort: opus/medium
 Touches: apps/worker/drydock_worker/stages/correlate.py, apps/worker/tests/stages/test_correlate.py

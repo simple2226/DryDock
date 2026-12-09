@@ -1,6 +1,6 @@
 # T085 — Eval cost estimator and budget guard
 Spec: specs/06-evals.md (REQ-EVAL-018); specs/02-contracts/mongo-schemas.md (llm_calls); seed §2.1
-Depends on: T070
+Depends on: T004, T070
 Track: evals
 Model/effort: opus/high
 Touches: bench/eval_fix/cost.py, bench/tests/test_cost.py

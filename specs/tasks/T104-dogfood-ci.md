@@ -1,6 +1,6 @@
 # T104 — Dogfood scan in CI
 Spec: specs/07-security.md (REQ-SEC-014); specs/08-api-web-ops.md (REQ-OPS-005)
-Depends on: T062, T100, T005
+Depends on: T005, T062, T100
 Track: ops
 Model/effort: sonnet/medium
 Touches: .github/workflows/ci.yml (dogfood job), scripts/dogfood.py

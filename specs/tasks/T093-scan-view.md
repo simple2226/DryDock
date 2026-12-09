@@ -1,6 +1,6 @@
 # T093 — Scan view: stage progress and filterable findings
 Spec: specs/08-api-web-ops.md (REQ-WEB-003, REQ-WEB-006)
-Depends on: T058, T090
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/Scan.tsx, apps/web/src/components/FindingsTable.tsx

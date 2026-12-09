@@ -1,6 +1,6 @@
 # T020 — Rule DD-SECRET (hardcoded secrets) and the secret catalog
 Spec: specs/03-engine.md (REQ-ENG-018, REQ-ENG-011); seed §4.2
-Depends on: T014
+Depends on: T004, T013, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/secrets/catalog.py, packages/engine/drydock_engine/rules/dd_secret.py, packages/engine/tests/rules/dd_secret/

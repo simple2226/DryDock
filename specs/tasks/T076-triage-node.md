@@ -1,6 +1,6 @@
 # T076 — Triage node (opt-in, Claude Haiku 5.5 in production)
 Spec: specs/05-agents.md (REQ-AGT-028 to REQ-AGT-030); docs/decisions/ADR-011-model-per-role.md; docs/decisions/ADR-012-ai-opt-in-and-free-tier-policy.md
-Depends on: T070, T071, T062
+Depends on: T004, T050, T070, T071
 Track: agents
 Model/effort: opus/high
 Touches: apps/worker/drydock_worker/agents/triage.py, apps/worker/tests/agents/test_triage.py

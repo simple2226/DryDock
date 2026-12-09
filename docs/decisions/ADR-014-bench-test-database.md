@@ -1,21 +1,24 @@
-# ADR-014 — `mongomock-motor` for bench tests, with a defined fallback to an isolated Mongo container
+# ADR-014 — `mongomock-motor` for vulnshop tests, with a defined fallback to an isolated Mongo container
 
-**Status:** Accepted, with an open verification (T033) · **Source:** seed §15 row 014, §9.1, §2
+**Status:** Accepted (amended after review; the acceptance run in T033 still has to confirm it) · **Source:** seed §15 row 014, §9.1, §2
 
 ## Context
-Eval containers must run with `--network none`, so the bench's test database has to be in-process. The seed names `mongomock-motor`.
+Eval containers must run with `--network none`, so vulnshop's test database has to be in-process. The seed names `mongomock-motor`.
 
-Research during Step 2 found a mismatch. `mongomock-motor` is a best-effort mock of Motor's `AsyncIOMotorClient`. The application uses PyMongo's native async API (`AsyncMongoClient`), because Motor is deprecated (seed §2).
+Two drivers are in play, and they are different on purpose:
+- **vulnshop** is the benchmark app. It deliberately uses Motor (`AsyncIOMotorClient`), because Emergent-generated apps use Motor. `mongomock-motor` is a mock of exactly that client, so it fits.
+- **DryDock's own code** uses PyMongo's native async API (`AsyncMongoClient`), because Motor is deprecated (seed §2, REQ-ARCH-013).
 
 ## Decision
-- Bench tests use an in-memory database behind the repository interface. The first choice is `mongomock-motor`, as the seed specifies.
-- Acceptance test T033 decides. If the bench suite cannot pass on the in-memory fake through the repository interface that targets PyMongo's async API, the fallback is used: a Mongo service container on an internal Docker network with no egress (REQ-EVAL-032).
-- Whichever path is taken, this ADR is updated with the result and the reason.
+- vulnshop's tests run on `mongomock-motor` through its Motor client (REQ-EVAL-031).
+- T033 confirms this. If the vulnshop suite fails on `mongomock-motor`, the fallback applies: a Mongo service container on an internal Docker network with no egress (REQ-EVAL-032). ADR-014 is then updated with the evidence.
+- DryDock's own tests (`apps/api`, `apps/worker`, `packages/*`) are not run in eval containers. They use a real MongoDB service container in CI. This is a choice made in the spec phase; it avoids writing a PyMongo fake.
 
 ## Alternatives considered
+- A PyMongo-compatible in-memory fake for vulnshop: vulnshop does not use PyMongo, so this is the wrong target.
+- Mongo container for every eval trial: works, but costs runtime and needs network isolation work in every trial.
 - Fallback only: simpler, but gives up the in-process benefit for every eval run.
-- Writing a PyMongo-compatible fake in-house: more code to own than the benchmark is worth.
 
 ## Consequences
-- A possible gap between the Motor-shaped mock and the PyMongo async client. The repository layer is the place to close it.
-- Eval runtime may increase if the fallback is used.
+- Two Mongo test strategies: in-memory for the bench, a service container in CI for DryDock itself.
+- If `mongomock-motor` cannot match vulnshop's queries, the fallback raises eval runtime. The report says which path was taken.

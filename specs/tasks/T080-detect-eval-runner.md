@@ -1,6 +1,6 @@
 # T080 — Detection eval runner (`make eval-detect`)
 Spec: specs/06-evals.md (REQ-EVAL-011, REQ-EVAL-013)
-Depends on: T034, T014
+Depends on: T004, T010, T014, T032, T034, T036
 Track: evals
 Model/effort: opus/high
 Touches: bench/eval_detect/, bench/tests/test_eval_detect.py, Makefile (target `eval-detect`)

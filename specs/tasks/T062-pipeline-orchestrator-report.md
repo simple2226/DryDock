@@ -1,6 +1,6 @@
 # T062 — Scan pipeline orchestrator and report stage
 Spec: specs/01-architecture.md (REQ-ARCH-005, REQ-ARCH-006, REQ-ARCH-007); specs/00-product.md (REQ-PRD-003)
-Depends on: T055, T061, T014, T024
+Depends on: T004, T010, T014, T024, T026, T050, T055, T056, T057, T061
 Track: platform
 Model/effort: opus/medium
 Touches: apps/worker/drydock_worker/pipeline.py, apps/worker/drydock_worker/stages/report.py, apps/worker/tests/test_pipeline.py

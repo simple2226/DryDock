@@ -1,6 +1,6 @@
 # T019 — Rule DD-CORS (static CORS misconfiguration)
 Spec: specs/03-engine.md (REQ-ENG-017); seed §4.2
-Depends on: T011, T014
+Depends on: T004, T011, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_cors.py, packages/engine/tests/rules/dd_cors/

@@ -45,9 +45,9 @@ Why: crash-safe without extra infrastructure; this is the agent-harness concern 
 ## Stack constraints (from seed §2)
 - **REQ-ARCH-012** — Python 3.12, `uv`, `ruff`, `pyright`, `pytest`.
   *Verify:* `make check` runs all four and exits 0.
-- **REQ-ARCH-013** — The DB driver is PyMongo's native async API (`AsyncMongoClient`, from `pymongo`). Motor is not a dependency.
-  *Why:* Motor is deprecated in favour of PyMongo's native async API (seed §2). Verified against PyMongo's async API docs: client is `AsyncMongoClient`, connection is `await client.aconnect()` or lazy on first operation.
-  *Verify:* `uv tree` contains no `motor` package (CI check in T005).
+- **REQ-ARCH-013** — DryDock's product code (`apps/api`, `apps/worker`, `packages/engine`, `packages/probe`, `packages/common`) uses PyMongo's native async API (`AsyncMongoClient`, from `pymongo`) and does not depend on `motor`. The bench dependency group is the only place `motor` (via `mongomock-motor`) may appear.
+  *Why:* Motor is deprecated in favour of PyMongo's native async API (seed §2). Vulnshop uses Motor on purpose (06-evals REQ-EVAL-031). Verified against PyMongo's async API docs: client is `AsyncMongoClient`, connection is `await client.aconnect()` or lazy on first operation.
+  *Verify:* `uv tree --package drydock-api` (and the same for each product package) contains no `motor` (CI check in T005).
 - **REQ-ARCH-014** — Progress is delivered by polling every 2 s. No server-sent events.
   *Why:* SSE through rewrites and proxies is fragile (seed §2).
   *Verify:* web test asserts a 2 s poll interval and that no `EventSource` is constructed.

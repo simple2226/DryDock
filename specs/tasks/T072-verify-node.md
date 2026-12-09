@@ -1,6 +1,6 @@
 # T072 — Deterministic verify node
 Spec: specs/05-agents.md (REQ-AGT-022 to REQ-AGT-027); docs/decisions/ADR-007-verify-by-rescan.md
-Depends on: T013, T014
+Depends on: T004, T010, T013, T014
 Track: agents
 Model/effort: opus/high
 Touches: apps/worker/drydock_worker/agents/verify.py, apps/worker/tests/agents/test_verify.py

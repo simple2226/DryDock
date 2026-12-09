@@ -1,6 +1,6 @@
 # T081 — Detection CI gate
 Spec: specs/06-evals.md (REQ-EVAL-012, REQ-EVAL-013, REQ-EVAL-028); specs/00-product.md (REQ-PRD-011)
-Depends on: T080
+Depends on: T004, T080
 Track: evals
 Model/effort: opus/high
 Touches: .github/workflows/ci.yml (eval-detect job), bench/eval_gate.py, bench/tests/test_gate.py

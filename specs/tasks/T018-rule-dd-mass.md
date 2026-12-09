@@ -1,6 +1,6 @@
 # T018 — Rule DD-MASS (mass assignment)
 Spec: specs/03-engine.md (REQ-ENG-016); seed §4.2
-Depends on: T010, T014
+Depends on: T004, T010, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_mass.py, packages/engine/tests/rules/dd_mass/

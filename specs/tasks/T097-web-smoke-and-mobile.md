@@ -1,6 +1,6 @@
 # T097 — Browser smoke tests and phone-width layout
 Spec: specs/08-api-web-ops.md (REQ-WEB-001, REQ-WEB-008)
-Depends on: T091, T092, T093, T094, T095, T096
+Depends on: T004, T051, T052, T058, T062, T063, T064, T075, T091, T092, T093, T094, T095, T096
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/e2e/, apps/web/src/styles/

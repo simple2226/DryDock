@@ -79,7 +79,7 @@ Existing tools (vibeappscanner, VibeEval, Astra) are mostly black-box URL scanne
 | Database | MongoDB Atlas (M0 for the demo) | Emergent's default DB; flexible finding schema; TTL indexes |
 | Job queue | Mongo-backed lease queue, written in-house | One fewer service; atomic leases make it crash-safe; explainable line by line. At scale: Redis/SQS |
 | Rate limiting | Fixed-window counters in Mongo with TTL index | Same reasoning; Redis at scale |
-| Agents | LangGraph + `langgraph-checkpoint-mongodb` | Explicit state machine, resumable runs, `interrupt()` for approval, step traces |
+| Agents | LangGraph + `langgraph-checkpoint-mongodb` | Explicit state machine, resumable runs, step traces |
 | GitHub integration | GitHub **OAuth App** for sign-in only, no repository scope; public repos cloned anonymously | Smallest possible permission footprint: DryDock never holds a token that can read private code or write to any repo |
 | Fix model | Anthropic **Claude Sonnet 5.5** (`claude-sonnet-5-5`) | Strongest coding model within the budget; Anthropic API does not train on inputs |
 | Triage model | Anthropic **Claude Haiku 5.5** (`claude-haiku-5-5`) on the paid tier for user-code triage in production. **Gemini Flash** (Gemini API free tier, exact model ID set via env) is used only on ShipBench, for the triage on/off ablation and the fix-model comparison | Haiku is paid-tier, so user code never reaches a free-tier provider; Gemini's free tier keeps benchmark volume at zero cost |

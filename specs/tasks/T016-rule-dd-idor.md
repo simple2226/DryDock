@@ -1,6 +1,6 @@
 # T016 — Rule DD-IDOR (object access by path id)
 Spec: specs/03-engine.md (REQ-ENG-014); seed §4.2
-Depends on: T012, T014
+Depends on: T004, T012, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_idor.py, packages/engine/tests/rules/dd_idor/

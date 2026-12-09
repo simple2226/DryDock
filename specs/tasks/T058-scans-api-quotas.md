@@ -1,6 +1,6 @@
 # T058 — Scans API, idempotency keys and quotas
 Spec: specs/08-api-web-ops.md (REQ-API-003); specs/07-security.md (REQ-SEC-010); specs/02-contracts/openapi.yaml
-Depends on: T053, T051, T052
+Depends on: T004, T050, T051, T053
 Track: platform
 Model/effort: opus/medium
 Touches: apps/api/drydock_api/routes/scans.py, apps/api/drydock_api/quotas.py, apps/api/tests/scans/

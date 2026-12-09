@@ -1,6 +1,6 @@
 # T014 — Rule protocol, registry and run_rules
 Spec: specs/03-engine.md (REQ-ENG-001, REQ-ENG-009); specs/02-contracts/engine-api.md
-Depends on: T013
+Depends on: T004, T010, T013
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/base.py, packages/engine/drydock_engine/rules/__init__.py, packages/engine/drydock_engine/api.py

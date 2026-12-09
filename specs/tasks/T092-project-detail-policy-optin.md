@@ -1,6 +1,6 @@
 # T092 — Project detail: domain verification, AI opt-in and policy editor
 Spec: specs/08-api-web-ops.md (REQ-WEB-002, REQ-WEB-009); specs/04-config-dsl.md (REQ-DSL-003)
-Depends on: T052, T090
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/ProjectDetail.tsx, apps/web/src/components/PolicyEditor.tsx, apps/web/src/components/AiConsent.tsx

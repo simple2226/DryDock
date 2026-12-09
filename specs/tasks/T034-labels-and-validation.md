@@ -1,6 +1,6 @@
 # T034 — Labels for vulnshop and label validation
 Spec: specs/06-evals.md (REQ-EVAL-003, REQ-EVAL-004); specs/02-contracts/label.schema.json
-Depends on: T002, T031, T032
+Depends on: T004, T030, T031
 Track: bench
 Model/effort: sonnet/medium (labels reviewed by an opus reviewer before merge)
 Touches: bench/labels/vulnshop.yaml, bench/labels/check.py

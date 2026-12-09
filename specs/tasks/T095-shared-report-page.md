@@ -1,6 +1,6 @@
 # T095 — Shared report page (public, redacted)
 Spec: specs/08-api-web-ops.md (REQ-WEB-005); specs/07-security.md (REQ-SEC-005)
-Depends on: T063, T093
+Depends on: T004, T090
 Track: web
 Model/effort: sonnet/medium
 Touches: apps/web/src/pages/SharedReport.tsx

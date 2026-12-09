@@ -1,6 +1,6 @@
 # T028 — Extra rule DD-JWT (token configuration)
 Spec: specs/03-engine.md (REQ-ENG-022)
-Depends on: T014
+Depends on: T004, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_jwt.py, packages/engine/tests/rules/dd_jwt/

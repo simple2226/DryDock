@@ -69,7 +69,7 @@ Indexes: `{owner_id: 1, created_at: -1}`; `{owner_id: 1, idempotency_key: 1}` un
 | `rule_id` | string | |
 | `severity` | string | |
 | `confidence` | string | |
-| `status` | string | Classification: `likely \| confirmed \| dismissed` (`finding.schema.json`) |
+| `status` | string | Classification: `likely \| confirmed` from the engine; `dismissed` from the API on user dismissal (ADR-016) |
 | `state` | string | Lifecycle: `OPEN \| PATCH_PROPOSED \| PATCH_VERIFIED \| PATCH_FAILED \| RESOLVED \| FIXED_LIVE \| DISMISSED` |
 | `location` | object | Per `finding.schema.json` |
 | `evidence` | object | Redacted |
@@ -80,7 +80,7 @@ Indexes: `{owner_id: 1, created_at: -1}`; `{owner_id: 1, idempotency_key: 1}` un
 
 Indexes: `{scan_id: 1}`; `{project_id: 1, fingerprint: 1}`; `{owner_id: 1, state: 1}`.
 
-Note: `status` and `state` are separate fields. `status` is set by the engine and triage. `state` is set by the API and the fix lifecycle.
+Note: `status` and `state` are separate fields (ADR-016). `status` is set by the engine, and by the API on dismissal. `state` is set by the API and the fix lifecycle.
 
 ## jobs
 | Field | Type | Notes |
@@ -88,8 +88,8 @@ Note: `status` and `state` are separate fields. `status` is set by the engine an
 | `_id` | ObjectId | |
 | `type` | string | `scan \| fix \| live_check` |
 | `owner_id` | ObjectId | |
-| `payload` | object | `{scan_id}` or `{finding_id, approval}` |
-| `status` | string | `queued \| running \| done \| failed \| dead` (paused for approval is `running` with `checkpoint_pending: true`) |
+| `payload` | object | `{scan_id}` or `{finding_id}` |
+| `status` | string | `queued \| running \| done \| failed \| dead` |
 | `attempts` | int | Max 3 (REQ-ARCH-010) |
 | `lease_owner` | string or null | |
 | `lease_expires_at` | date or null | |

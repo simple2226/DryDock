@@ -1,6 +1,6 @@
 # T074 — Agent read-only tools and allowed-file scope
 Spec: specs/05-agents.md (REQ-AGT-013, REQ-AGT-016, REQ-AGT-017)
-Depends on: T010, T013
+Depends on: T004, T010, T014
 Track: agents
 Model/effort: opus/high
 Touches: apps/worker/drydock_worker/agents/tools.py, apps/worker/drydock_worker/agents/scope.py, apps/worker/tests/agents/test_tools.py

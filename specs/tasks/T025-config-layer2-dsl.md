@@ -1,6 +1,6 @@
 # T025 — Config Layer 2 (declarative custom rules) compiler
 Spec: specs/04-config-dsl.md (REQ-DSL-006 to REQ-DSL-012)
-Depends on: T002, T014
+Depends on: T004, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/dsl.py, packages/engine/tests/dsl/

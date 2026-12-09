@@ -1,6 +1,6 @@
 # T015 — Rule DD-AUTH (route without auth)
 Spec: specs/03-engine.md (REQ-ENG-013); seed §4.2
-Depends on: T012, T014
+Depends on: T004, T012, T014
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_auth.py, packages/engine/tests/rules/dd_auth/

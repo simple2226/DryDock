@@ -1,6 +1,6 @@
 # T063 — Share links and redacted public reports
 Spec: specs/08-api-web-ops.md (REQ-API-006, REQ-WEB-005); specs/07-security.md (REQ-SEC-005)
-Depends on: T059
+Depends on: T004, T013, T050, T051
 Track: platform
 Model/effort: opus/medium
 Touches: apps/api/drydock_api/routes/share.py, apps/api/drydock_api/redaction.py, apps/api/tests/share/

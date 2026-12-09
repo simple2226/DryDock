@@ -1,6 +1,6 @@
 # T021 — Rule DD-BUNDLE (secrets shipped to browsers)
 Spec: specs/03-engine.md (REQ-ENG-019); seed §4.2
-Depends on: T020
+Depends on: T004, T014, T020
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/rules/dd_bundle.py, packages/engine/tests/rules/dd_bundle/

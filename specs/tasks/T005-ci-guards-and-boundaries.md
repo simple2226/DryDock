@@ -10,7 +10,7 @@ Enforce the hard rules in CI: import boundaries, no Motor dependency, no bench a
 
 ## Acceptance
 - [ ] Import-linter contract: `apps/api` may not import `drydock_engine`, `probe` or `apps.worker` (REQ-ARCH-001, REQ-ARCH-002)
-- [ ] `uv tree` containing `motor` fails the build (REQ-ARCH-013)
+- [ ] `uv tree --package <name>` for each product package (`drydock-api`, `drydock-worker`, `drydock-engine`, `drydock-probe`, `drydock-common`) containing `motor` fails the build; the bench group is exempt (REQ-ARCH-013)
 - [ ] Grep guard fails if `packages/` or `apps/` reference `bench/labels` (REQ-EVAL-004)
 - [ ] `.claude/settings.json` denies reading `bench/holdout/**` (REQ-EVAL-009)
 - [ ] `.gitignore` contains `bench/holdout/` (REQ-EVAL-009)

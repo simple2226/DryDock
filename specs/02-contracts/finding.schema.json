@@ -12,7 +12,7 @@
     "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
     "confidence": { "enum": ["high", "medium", "low"] },
     "status": {
-      "description": "Classification from the scan. Not the lifecycle state.",
+      "description": "Classification. The engine sets likely or confirmed; the API sets dismissed together with state DISMISSED (docs/decisions/ADR-016). Not the lifecycle state.",
       "enum": ["likely", "confirmed", "dismissed"]
     },
     "state": {

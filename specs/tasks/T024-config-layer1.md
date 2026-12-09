@@ -1,6 +1,6 @@
 # T024 — Config Layer 1 (policy) loader and validation
 Spec: specs/04-config-dsl.md (REQ-DSL-001, REQ-DSL-002, REQ-DSL-004, REQ-DSL-005)
-Depends on: T002, T014
+Depends on: T004
 Track: engine
 Model/effort: opus/high
 Touches: packages/engine/drydock_engine/config/layer1.py, packages/engine/tests/config/

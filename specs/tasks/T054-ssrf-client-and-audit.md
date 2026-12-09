@@ -1,6 +1,6 @@
 # T054 — SSRF-safe HTTP client and audit log
 Spec: specs/07-security.md (REQ-SEC-001, REQ-SEC-002); specs/02-contracts/mongo-schemas.md (audit_log); docs/decisions/ADR-008-owner-verified-probing.md
-Depends on: T001
+Depends on: T004
 Track: platform
 Model/effort: opus/medium
 Touches: packages/probe/drydock_probe/client.py, packages/probe/drydock_probe/ranges.py, packages/probe/tests/

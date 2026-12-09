@@ -1,6 +1,6 @@
 # T039 — Prompt-injection fixture set
 Spec: specs/07-security.md (REQ-SEC-004); specs/05-agents.md (REQ-AGT-011)
-Depends on: T030
+Depends on: T004
 Track: bench
 Model/effort: sonnet/medium
 Touches: bench/injection/
