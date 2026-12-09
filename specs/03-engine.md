@@ -6,7 +6,7 @@ Interfaces are frozen in `specs/02-contracts/engine-api.md`.
 
 ## Core
 - **REQ-ENG-001** — The engine accepts a list of `SourceFile(path, text)` and a `Config`, and returns a list of `Finding`. No other inputs.
-  *Verify:* signature test in `packages/engine/tests/test_api.py`; `ruff` banned-import rule forbids `socket`, `http`, `urllib`, `requests`, `httpx`, `os.environ`, `open(`.
+  *Verify:* signature test in `packages/engine/tests/contracts/test_engine_api.py` (T004); `ruff` banned-import rule forbids `socket`, `http`, `urllib`, `requests`, `httpx`, `os.environ`, `open(`.
 - **REQ-ENG-002** — Parsing uses stdlib `ast`. A file that fails to parse yields zero routes from that file and one `info` diagnostic, not an exception.
   *Verify:* unit test with a syntax-error fixture.
 - **REQ-ENG-003** — The `RouteIndex` records, per route: methods, full path, handler `(file, lineno, function)`, resolved dependencies, path params, body params with annotations, and decorator kwargs.
