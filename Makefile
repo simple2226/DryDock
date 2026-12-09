@@ -38,8 +38,9 @@ test-openapi:
 test-engine:
 	@echo "test-engine: not yet implemented (T010)"
 
+# REQ-EVAL-001, REQ-EVAL-008, REQ-EVAL-010: vulnshop has 15 seeds across the 8 MVP rules.
 bench-count:
-	@echo "bench-count: not yet implemented (T030)"
+	uv run python bench/vulnshop/count_seeds.py
 
 bench-variants:
 	@echo "bench-variants: not yet implemented (T036)"
