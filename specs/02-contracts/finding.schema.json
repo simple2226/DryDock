@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["rule_id", "title", "severity", "confidence", "status", "location", "evidence", "owasp", "cwe", "remediation_hint", "fingerprint"],
   "properties": {
-    "rule_id": { "type": "string", "pattern": "^(DD-[A-Z]+|[A-Z][A-Z0-9]*-[A-Z0-9-]+-[0-9]{3})$" },
+    "rule_id": { "type": "string", "pattern": "^(DD-[A-Z]+|[A-Z][A-Z0-9]*-[A-Z0-9-]+-[0-9]{3})(?![\\s\\S])" },
     "title": { "type": "string", "minLength": 1, "maxLength": 200 },
     "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
     "confidence": { "enum": ["high", "medium", "low"] },
@@ -45,16 +45,17 @@
       "properties": {
         "snippet": {
           "type": "string",
-          "description": "At most 5 lines; secrets redacted (REQ-ENG-011).",
+          "description": "At most 5 lines, with one optional trailing line break; secrets redacted (REQ-ENG-011).",
+          "pattern": "^(?:[^\\r\\n]*(?:\\r\\n|\\n|\\r)){0,4}[^\\r\\n]*(?:\\r\\n|\\n|\\r)?(?![\\s\\S])",
           "maxLength": 2000
         },
         "dataflow": { "type": "array", "items": { "type": "string", "maxLength": 300 }, "maxItems": 20 }
       }
     },
-    "owasp": { "type": "string", "pattern": "^API[0-9]{1,2}:2023$|^CWE-[0-9]+$|^$" },
-    "cwe": { "type": "string", "pattern": "^CWE-[0-9]+$|^$" },
+    "owasp": { "type": "string", "pattern": "^API[0-9]{1,2}:2023(?![\\s\\S])|^(?![\\s\\S])" },
+    "cwe": { "type": "string", "pattern": "^CWE-[0-9]+(?![\\s\\S])|^(?![\\s\\S])" },
     "remediation_hint": { "type": "string", "maxLength": 500 },
-    "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])" },
     "ai_adjusted": { "type": "boolean" },
     "ai_original_severity": { "enum": ["critical", "high", "medium", "low", "info"] },
     "ai_rationale": { "type": "string", "maxLength": 1000 }

@@ -27,8 +27,9 @@ check: check-fast
 test:
 	uv run pytest -q || { rc=$$?; [ $$rc -eq 5 ] || exit $$rc; }
 
+# REQ-DSL-011, REQ-ENG-012, REQ-EVAL-003, REQ-AGT-012: contract schemas are valid and enforced.
 test-contracts:
-	@echo "test-contracts: not yet implemented (T002)"
+	uv run pytest packages/engine/tests/contracts -q
 
 test-openapi:
 	@echo "test-openapi: not yet implemented (T003)"
