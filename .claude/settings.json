@@ -12,7 +12,8 @@
       "Bash(uv run *)",
       "Bash(uv sync*)",
       "Bash(docker compose *)",
-      "Bash(pnpm *)"
+      "Bash(pnpm *)",
+      "Bash(git push origin HEAD:main)"
     ],
     "ask": ["Bash(git push *)"],
     "deny": [
@@ -20,7 +21,9 @@
       "Read(./.env.local)",
       "Read(./.env.*.local)",
       "Read(./.env.production)",
-      "Read(./bench/holdout/**)"
+      "Read(./bench/holdout/**)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
     ]
   },
   "hooks": {
