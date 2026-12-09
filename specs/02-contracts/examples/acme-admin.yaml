@@ -1,0 +1,15 @@
+# Example from specs/_seed.md §6.2. Validated against config.schema.json in CI (REQ-DSL-012).
+custom_rules:
+  - id: ACME-ADMIN-001
+    title: Admin routes require admin role
+    severity: critical
+    match:
+      path: "/api/admin/**"
+      methods: [POST, PUT, PATCH, DELETE]
+      mongo_call: [find, find_one]
+      collection: payments
+      calls: ["openai.*"]
+    require:
+      dependency_any: [require_admin]
+      projection_excludes: [card_token]
+      route_decorator_any: [limiter.limit]

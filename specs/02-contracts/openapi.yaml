@@ -1,0 +1,410 @@
+openapi: 3.1.0
+info:
+  title: DryDock API
+  version: 1.0.0
+  description: |
+    Frozen at contracts-v1. Errors are RFC 9457 application/problem+json.
+    Lists are cursor-based, max page size 100. Every endpoint is owner-scoped
+    unless marked public (x-public: true). State-changing requests need the
+    X-DryDock-CSRF header and a session cookie (specs/07-security.md REQ-SEC-007/008).
+servers:
+  - url: /api
+security:
+  - sessionCookie: []
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: drydock_session
+  parameters:
+    CsrfHeader:
+      name: X-DryDock-CSRF
+      in: header
+      required: true
+      schema: { type: string, minLength: 1 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: "^[a-f0-9]{24}$" }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string, description: "Machine code, e.g. config_invalid, quota_exceeded." }
+    Page:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: {} }
+        next_cursor: { type: [string, "null"] }
+    Me:
+      type: object
+      required: [id, github_login]
+      properties:
+        id: { type: string }
+        github_login: { type: string }
+    Project:
+      type: object
+      required: [id, name, repo_url, created_at]
+      properties:
+        id: { type: string }
+        name: { type: string, maxLength: 120 }
+        repo_url: { type: string, format: uri, pattern: "^https://github\\.com/" }
+        live_url: { type: [string, "null"], format: uri }
+        ai_opt_in: { type: boolean, default: false }
+        ai_provider: { type: [string, "null"], enum: [anthropic, null] }
+        domain_verified: { type: boolean }
+        policy: { type: object, description: "Layer 1 config (config.schema.json)." }
+        created_at: { type: string, format: date-time }
+    ProjectCreate:
+      type: object
+      additionalProperties: false
+      required: [name, repo_url]
+      properties:
+        name: { type: string, maxLength: 120 }
+        repo_url: { type: string, format: uri, pattern: "^https://github\\.com/" }
+        live_url: { type: string, format: uri }
+    ProjectPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: string, maxLength: 120 }
+        live_url: { type: [string, "null"], format: uri }
+        ai_opt_in: { type: boolean }
+        ai_provider: { type: string, enum: [anthropic] }
+        policy: { type: object }
+    DomainVerification:
+      type: object
+      required: [token, path, verified]
+      properties:
+        token: { type: string, description: "Shown once; stored hashed." }
+        path: { type: string, example: "/.well-known/drydock-<project_id>.txt" }
+        verified: { type: boolean }
+    Scan:
+      type: object
+      required: [id, project_id, status, commit_sha, stages, created_at]
+      properties:
+        id: { type: string }
+        project_id: { type: string }
+        status: { enum: [queued, running, done, failed] }
+        commit_sha: { type: [string, "null"], pattern: "^[a-f0-9]{40}$" }
+        stages:
+          type: array
+          items:
+            type: object
+            required: [name, status]
+            properties:
+              name: { enum: [fetch, index, static, bundle, probe, correlate, triage, report] }
+              status: { enum: [pending, running, done, skipped, failed] }
+              duration_ms: { type: integer, minimum: 0 }
+        counts:
+          type: object
+          properties:
+            critical: { type: integer }
+            high: { type: integer }
+            medium: { type: integer }
+            low: { type: integer }
+            info: { type: integer }
+        error: { $ref: "#/components/schemas/Problem" }
+        created_at: { type: string, format: date-time }
+    Finding:
+      $ref: "finding.schema.json"
+    FindingDismiss:
+      type: object
+      required: [reason]
+      additionalProperties: false
+      properties:
+        reason: { type: string, minLength: 3, maxLength: 500 }
+    FixJob:
+      type: object
+      required: [id, finding_id, status, outcome, cost_inr]
+      properties:
+        id: { type: string }
+        finding_id: { type: string }
+        status: { enum: [queued, running, paused, done, failed, dead] }
+        outcome: { enum: [verified, gave_up, schema_invalid, pending] }
+        approval: { type: boolean, default: false }
+        attempts:
+          type: array
+          items:
+            type: object
+            properties:
+              attempt: { type: integer }
+              verify_result: { type: string, enum: [pass, apply_failed, parse_failed, target_remains, new_finding, out_of_scope, too_large, schema_invalid] }
+        cost_inr: { type: number, minimum: 0 }
+        created_at: { type: string, format: date-time }
+    ShareToken:
+      type: object
+      required: [token, url]
+      properties:
+        token: { type: string }
+        url: { type: string }
+    RedactedReport:
+      type: object
+      description: Redacted scan report for public sharing (REQ-WEB-005).
+      properties:
+        scan_id: { type: string }
+        commit_sha: { type: string }
+        findings: { type: array, items: { $ref: "finding.schema.json" } }
+    EvalRun:
+      type: object
+      required: [id, git_sha, run_date, detect, fix]
+      properties:
+        id: { type: string }
+        git_sha: { type: string }
+        run_date: { type: string, format: date }
+        detect: { type: object, description: "Per-rule P/R/F1, FP on clean twin, holdout." }
+        fix: { type: object, description: "Resolve rate, false-fix rate, cost per fix by model." }
+        ablations: { type: array, items: { type: object } }
+
+paths:
+  /auth/github/login:
+    get:
+      operationId: authGithubLogin
+      summary: Redirect to GitHub OAuth (no repository scope).
+      security: []
+      responses:
+        "302": { description: Redirect; sets state cookie. }
+  /auth/github/callback:
+    get:
+      operationId: authGithubCallback
+      summary: Verify state, exchange code, discard GitHub token after identity lookup.
+      security: []
+      parameters:
+        - { name: code, in: query, required: true, schema: { type: string } }
+        - { name: state, in: query, required: true, schema: { type: string } }
+      responses:
+        "302": { description: Session cookie set; rotated id. }
+        "400": { $ref: "#/components/responses/Problem" }
+  /auth/logout:
+    post:
+      operationId: authLogout
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      responses:
+        "204": { description: Session deleted. }
+        "403": { $ref: "#/components/responses/Problem" }
+  /me:
+    get:
+      operationId: getMe
+      responses:
+        "200": { description: Current user., content: { application/json: { schema: { $ref: "#/components/schemas/Me" } } } }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /projects:
+    post:
+      operationId: createProject
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ProjectCreate" } } }
+      responses:
+        "201": { description: Created., content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+    get:
+      operationId: listProjects
+      parameters: [ { $ref: "#/components/parameters/Cursor" }, { $ref: "#/components/parameters/Limit" } ]
+      responses:
+        "200": { description: Page of projects., content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } }
+  /projects/{id}:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    get:
+      operationId: getProject
+      responses:
+        "200": { description: Project., content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: patchProject
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ProjectPatch" } } }
+      responses:
+        "200": { description: Updated., content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteProject
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      responses:
+        "204": { description: Deleted. }
+        "404": { $ref: "#/components/responses/Problem" }
+  /projects/{id}/verify-domain:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: verifyDomain
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      description: Issues a token on first call; re-checks the well-known file on later calls.
+      responses:
+        "200": { description: Verification state., content: { application/json: { schema: { $ref: "#/components/schemas/DomainVerification" } } } }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /projects/{id}/scans:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: createScan
+      parameters:
+        - { $ref: "#/components/parameters/CsrfHeader" }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      responses:
+        "202": { description: Accepted; scan queued. Same key returns the same scan., content: { application/json: { schema: { $ref: "#/components/schemas/Scan" } } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /scans/{id}:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    get:
+      operationId: getScan
+      responses:
+        "200": { description: Scan., content: { application/json: { schema: { $ref: "#/components/schemas/Scan" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /scans/{id}/findings:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    get:
+      operationId: listScanFindings
+      parameters:
+        - { name: severity, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: rule, in: query, schema: { type: string } }
+        - { $ref: "#/components/parameters/Cursor" }
+        - { $ref: "#/components/parameters/Limit" }
+      responses:
+        "200": { description: Page of findings., content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } }
+  /scans/{id}/share:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: createShare
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      responses:
+        "201": { description: Share token (shown once; stored hashed)., content: { application/json: { schema: { $ref: "#/components/schemas/ShareToken" } } } }
+    delete:
+      operationId: revokeShare
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      responses:
+        "204": { description: Revoked. }
+
+  /findings/{id}/fix:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: createFixJob
+      parameters:
+        - { $ref: "#/components/parameters/CsrfHeader" }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                approval: { type: boolean, default: false }
+      responses:
+        "202": { description: Fix job queued., content: { application/json: { schema: { $ref: "#/components/schemas/FixJob" } } } }
+        "409": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /findings/{id}/dismiss:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: dismissFinding
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/FindingDismiss" } } }
+      responses:
+        "200": { description: Dismissed., content: { application/json: { schema: { $ref: "#/components/schemas/Finding" } } } }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /findings/{id}/verify-live:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    post:
+      operationId: verifyLive
+      parameters: [ { $ref: "#/components/parameters/CsrfHeader" } ]
+      responses:
+        "202": { description: Live re-check queued. }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /fix-jobs/{id}:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    get:
+      operationId: getFixJob
+      responses:
+        "200": { description: Fix job., content: { application/json: { schema: { $ref: "#/components/schemas/FixJob" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /fix-jobs/{id}/patch:
+    parameters: [ { $ref: "#/components/parameters/Id" } ]
+    get:
+      operationId: getFixPatch
+      description: Served only when outcome is verified (REQ-PRD-006).
+      responses:
+        "200":
+          description: Unified diff.
+          headers:
+            Content-Disposition: { schema: { type: string } }
+          content:
+            text/x-patch: { schema: { type: string } }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /r/{share_token}:
+    parameters:
+      - name: share_token
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      operationId: getSharedReport
+      x-public: true
+      security: []
+      responses:
+        "200": { description: Redacted report., content: { application/json: { schema: { $ref: "#/components/schemas/RedactedReport" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /evals/latest:
+    get:
+      operationId: getLatestEvals
+      x-public: true
+      security: []
+      responses:
+        "200": { description: Latest full run., content: { application/json: { schema: { $ref: "#/components/schemas/EvalRun" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /healthz:
+    get:
+      operationId: healthz
+      x-public: true
+      security: []
+      responses:
+        "200": { description: Process is up. }
+  /readyz:
+    get:
+      operationId: readyz
+      x-public: true
+      security: []
+      responses:
+        "200": { description: Mongo reachable. }
+        "503": { description: Mongo unreachable. }
+
+responses:
+  Problem:
+    description: Error.
+    content:
+      application/problem+json:
+        schema: { $ref: "#/components/schemas/Problem" }

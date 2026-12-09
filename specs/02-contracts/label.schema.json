@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drydock.dev/schemas/label.schema.json",
+  "title": "ShipBench label",
+  "description": "One expected finding in bench/labels/*.yaml (specs/06-evals.md REQ-EVAL-003). Labels are read only by the bench.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "rule", "file", "route", "lines", "severity", "exploit_test"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z]+-[A-Za-z0-9-]+$" },
+    "rule": { "type": "string", "pattern": "^DD-[A-Z]+$" },
+    "file": { "type": "string", "minLength": 1 },
+    "route": { "type": "string", "pattern": "^(GET|POST|PUT|PATCH|DELETE) /" },
+    "lines": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+    "exploit_test": { "type": "string", "pattern": "^tests/exploits/[A-Za-z0-9_/]+\\.py::[A-Za-z0-9_]+$" },
+    "mutation": { "type": "string", "pattern": "^M-[A-Z-]+$", "description": "Present only on generated variants." },
+    "origin": { "enum": ["seeded", "mutated", "holdout"] }
+  }
+}

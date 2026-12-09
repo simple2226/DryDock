@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drydock.dev/schemas/finding.schema.json",
+  "title": "Finding",
+  "description": "Engine output for one finding. Frozen at contracts-v1 (specs/03-engine.md REQ-ENG-012).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rule_id", "title", "severity", "confidence", "status", "location", "evidence", "owasp", "cwe", "remediation_hint", "fingerprint"],
+  "properties": {
+    "rule_id": { "type": "string", "pattern": "^(DD-[A-Z]+|[A-Z][A-Z0-9]*-[A-Z0-9-]+-[0-9]{3})$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "status": {
+      "description": "Classification from the scan. Not the lifecycle state.",
+      "enum": ["likely", "confirmed", "dismissed"]
+    },
+    "state": {
+      "description": "Lifecycle state (specs/00-product.md REQ-PRD-008). Set by the API, not the engine.",
+      "enum": ["OPEN", "PATCH_PROPOSED", "PATCH_VERIFIED", "PATCH_FAILED", "RESOLVED", "FIXED_LIVE", "DISMISSED"]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "start_line", "end_line"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "path"],
+          "properties": {
+            "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] },
+            "path": { "type": "string", "pattern": "^/" }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snippet", "dataflow"],
+      "properties": {
+        "snippet": {
+          "type": "string",
+          "description": "At most 5 lines; secrets redacted (REQ-ENG-011).",
+          "maxLength": 2000
+        },
+        "dataflow": { "type": "array", "items": { "type": "string", "maxLength": 300 }, "maxItems": 20 }
+      }
+    },
+    "owasp": { "type": "string", "pattern": "^API[0-9]{1,2}:2023$|^CWE-[0-9]+$|^$" },
+    "cwe": { "type": "string", "pattern": "^CWE-[0-9]+$|^$" },
+    "remediation_hint": { "type": "string", "maxLength": 500 },
+    "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "ai_adjusted": { "type": "boolean" },
+    "ai_original_severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+    "ai_rationale": { "type": "string", "maxLength": 1000 }
+  }
+}

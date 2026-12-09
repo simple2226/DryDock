@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drydock.dev/schemas/fix_output.schema.json",
+  "title": "Fix agent LLM output",
+  "description": "The only structured output the propose_patch node accepts (specs/05-agents.md REQ-AGT-012).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["strategy", "diff", "rationale"],
+  "properties": {
+    "strategy": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "diff": { "type": "string", "minLength": 1, "maxLength": 20000, "description": "Unified diff." },
+    "rationale": { "type": "string", "minLength": 1, "maxLength": 2000 }
+  }
+}
