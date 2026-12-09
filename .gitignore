@@ -19,6 +19,7 @@ dist/
 # claude local-only
 CLAUDE.local.md
 .claude/settings.local.json
+.claude/worktrees/
 
 # eval scratch (reports are committed, raw runs are not)
 evals/runs/
