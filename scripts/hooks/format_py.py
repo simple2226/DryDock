@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+
 
 def edited_path(payload: dict) -> Path | None:
     tool_input = payload.get("tool_input") or {}
@@ -19,6 +21,9 @@ def edited_path(payload: dict) -> Path | None:
 
 
 def main() -> int:
+    # Hooks inherit the session's shell cwd, which may be any subfolder: anchor to the repo root
+    # so ruff picks up the root pyproject config. The payload's file_path is absolute.
+    os.chdir(ROOT)
     try:
         payload = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):

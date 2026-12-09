@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> int:
+    # Hooks inherit the session's shell cwd, which may be any subfolder: anchor to the repo root.
+    os.chdir(ROOT)
     make = shutil.which("make")
     if make is None:
         print("make not found on PATH: install GNU make or restart the terminal", file=sys.stderr)
