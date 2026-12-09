@@ -23,3 +23,5 @@ CLAUDE.local.md
 
 # eval scratch (reports are committed, raw runs are not)
 evals/runs/
+# Holdout variants: generated only by the final eval run, never committed (REQ-EVAL-009)
+bench/holdout/

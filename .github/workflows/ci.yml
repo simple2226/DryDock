@@ -1,0 +1,84 @@
+# CI order from REQ-OPS-005: lint and types, unit tests, eval-detect gate, dogfood, pip-audit,
+# npm audit, gitleaks. eval-detect and dogfood are stubs until T081 and T104.
+# REQ-SEC-013: pinned dependencies, and the audit and secret scanners fail on findings.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: make check-fast
+      - run: make ci-local # import contract and guards (REQ-ARCH-001/002/013, REQ-EVAL-004/009)
+
+  unit-tests:
+    needs: lint-and-types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: make test
+        env:
+          CI: "true"
+
+  eval-detect:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make eval-detect # stub until T081; becomes the real gate then
+
+  dogfood:
+    needs: eval-detect
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'echo "dogfood: not yet implemented (T104)"' # stub until T104
+
+  pip-audit:
+    needs: dogfood
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      # Audit the locked runtime dependencies (uv.lock), not pip-audit's own environment.
+      - run: uv export --frozen --no-hashes --no-emit-workspace -o requirements-audit.txt
+      - run: uvx pip-audit -r requirements-audit.txt --strict
+
+  npm-audit:
+    needs: pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          if [ -f apps/web/package-lock.json ]; then
+            cd apps/web && npm audit --audit-level=high
+          else
+            echo "npm-audit: apps/web not present yet (T090)"
+          fi
+
+  gitleaks:
+    needs: npm-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

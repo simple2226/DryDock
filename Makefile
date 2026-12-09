@@ -58,8 +58,13 @@ eval-fix:
 	@case "$(MODEL)" in gemini|claude) ;; *) echo "MODEL must be gemini or claude (got '$(MODEL)')" >&2; exit 2 ;; esac
 	@echo "eval-fix SUITE=$(SUITE) MODEL=$(MODEL): not yet implemented (T082)"
 
+# REQ-ARCH-001, REQ-ARCH-002, REQ-ARCH-013, REQ-EVAL-004, REQ-EVAL-009: boundaries and guards.
+# PYTHONUTF8: import-linter's rich output crashes with a cp1252 error on Windows when stdout is
+# redirected, which turned a passing contract into a failed exit code.
 ci-local:
-	@echo "ci-local: not yet implemented (T005)"
+	PYTHONUTF8=1 uv run lint-imports
+	uv run python scripts/guards.py
+	uv run pytest scripts/tests -q
 
 # REQ-OPS-013: local MongoDB.
 up:
