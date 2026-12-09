@@ -9,12 +9,12 @@ Spec phase complete (Steps 1–5). Next: Wave 0 tasks (T001, T005), then T002–
 - [x] Step 1 (seed contradiction check) — one contradiction found and resolved (triage on free tier vs free-tier ban), see ADR-011 and ADR-012
 - [x] Step 2 — specs `00`–`08` and `02-contracts/` (commit `docs(specs): v1`)
 - [x] Step 3 — ADR-001 to ADR-015 (commit `docs(adr): 001-015`)
-- [x] Step 4 — 84 task files, index and waves in `specs/tasks/README.md` (commit `docs(tasks): v1`)
+- [x] Step 4 — 80 task files, index and waves in `specs/tasks/README.md` (commit `docs(tasks): v1`)
 
 ## Spec counts
 - REQs defined: 173 (PRD 15, ARCH 15, ENG 25, DSL 12, AGT 31, EVAL 32, SEC 14, API 11, WEB 11, OPS 7)
 - Every REQ cited by a task exists in the specs (checked by script; 168 cited, 0 undefined)
-- Tasks: 84 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency depth: 15 waves (0–14)
+- Tasks: 80 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency depth: 15 waves (0–14)
 
 ## In progress
 - Nothing. Spec phase is closed; implementation starts at Wave 0.
@@ -55,4 +55,4 @@ Spec phase complete (Steps 1–5). Next: Wave 0 tasks (T001, T005), then T002–
 ## Session log
 | Date/time (IST) | Session name | Task | Outcome |
 |---|---|---|---|
-| 2026-12-09 | specs-phase | Steps 1–5: contradiction check, specs v1, ADR 001–015, tasks v1, progress | Spec phase complete; 173 REQs, 84 tasks, 15 waves; triage contradiction resolved |
+| 2026-12-09 | specs-phase | Steps 1–5: contradiction check, specs v1, ADR 001–015, tasks v1, progress | Spec phase complete; 173 REQs, 80 tasks, 15 waves; triage contradiction resolved |
