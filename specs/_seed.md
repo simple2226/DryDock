@@ -82,7 +82,7 @@ Existing tools (vibeappscanner, VibeEval, Astra) are mostly black-box URL scanne
 | Agents | LangGraph + `langgraph-checkpoint-mongodb` | Explicit state machine, resumable runs, `interrupt()` for approval, step traces |
 | GitHub integration | GitHub **OAuth App** for sign-in only, no repository scope; public repos cloned anonymously | Smallest possible permission footprint: DryDock never holds a token that can read private code or write to any repo |
 | Fix model | Anthropic **Claude Sonnet 5.5** (`claude-sonnet-5-5`) | Strongest coding model within the budget; Anthropic API does not train on inputs |
-| Triage + comparison model | Google **Gemini Flash** on the Gemini API free tier (exact model ID set via env from AI Studio) | Free at the volume evals need; second provider for the model ablation |
+| Triage model | Anthropic **Claude Haiku 5.5** (`claude-haiku-5-5`) on the paid tier for user-code triage in production. **Gemini Flash** (Gemini API free tier, exact model ID set via env) is used only on ShipBench, for the triage on/off ablation and the fix-model comparison | Haiku is paid-tier, so user code never reaches a free-tier provider; Gemini's free tier keeps benchmark volume at zero cost |
 | LLM layer | `llm.py` adapter with two providers (Anthropic, Google), structured JSON output, per-call cost and latency logging, retry with backoff on 429, per-provider token-bucket throttle | Swap models per role and per ablation without touching agent code |
 | Frontend | React + Vite + TypeScript + Tailwind, static build | Small attack surface; no server code in the frontend |
 | Hosting | Web on **Vercel**; API and worker on **Railway** as two services from one Docker image | Vercel rewrites give same-origin; Railway runs Docker without sleep; nothing platform-specific in code |
@@ -282,7 +282,7 @@ LLM call; the LLM has no write or network tools; outputs are schema-validated; p
 allowed files; the model never writes to the user's repository — the user applies the patch.
 
 ### 8.3 Triage (opt-in AI feature)
-Gemini Flash explains exploitability per finding. It may lower severity by at most one level, never below
+Claude Haiku 5.5 (paid tier) explains exploitability per finding. In production it is the only provider that receives user code for triage. Env: `LLM_MODEL_TRIAGE=claude-haiku-5-5` in production; the eval runner may override the triage model to Gemini Flash, on ShipBench only. Triage may lower severity by at most one level, never below
 `low`, never on `critical`; every change is marked `ai_adjusted` with the rationale; nothing is hidden.
 
 ---
@@ -445,7 +445,7 @@ criteria citing REQ ids, and an exact check command.
 | 008 | Live probing only on owner-verified domains, read-only, SSRF-guarded, budgeted |
 | 009 | GitHub OAuth sign-in with no repository scope; public repos cloned anonymously |
 | 010 | Fixes delivered as verified `.patch` files; GitHub App PR flow is a roadmap item |
-| 011 | Claude Sonnet 5.5 for fixes, Gemini Flash for triage and comparison; provider adapter with budget guard |
+| 011 | Claude Sonnet 5.5 for fixes, Claude Haiku 5.5 for user-code triage, Gemini Flash for benchmark comparison only; provider adapter with budget guard |
 | 012 | AI features opt-in per project; free-tier LLMs barred from user code in production |
 | 013 | Holdout benchmark the coding agent cannot read; fixture secrets rendered at eval time |
 | 014 | `mongomock-motor` for bench tests, with a defined fallback to an isolated Mongo container |
