@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "cleanupPeriodDays": 365,
+  "permissions": {
+    "allow": ["Bash(git status)", "Bash(git diff*)", "Bash(git add *)", "Bash(git commit *)", "Bash(ls*)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
