@@ -19,6 +19,7 @@ dev = [
     "pyyaml>=6.0",
     "openapi-spec-validator>=0.9.0",
     "import-linter>=2.17",
+    "pytest-asyncio>=1.0",
 ]
 
 [tool.uv]
@@ -47,6 +48,9 @@ markers = ["slow: excluded from make check-fast"]
 testpaths = ["packages", "apps"]
 # importlib mode lets test files share basenames across packages without a clash.
 addopts = "--import-mode=importlib"
+# pytest-asyncio: async tests need no marker; one event loop per test function.
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.pyright]
 include = ["packages/engine", "packages/probe", "packages/common", "apps/api", "apps/worker"]
