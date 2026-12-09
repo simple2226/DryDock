@@ -31,8 +31,9 @@ test:
 test-contracts:
 	uv run pytest packages/engine/tests/contracts -q
 
+# REQ-API-001 to REQ-API-011: the OpenAPI contract is valid and complete.
 test-openapi:
-	@echo "test-openapi: not yet implemented (T003)"
+	uv run pytest apps/api/tests/contract -q
 
 test-engine:
 	@echo "test-engine: not yet implemented (T010)"

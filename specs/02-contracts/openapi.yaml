@@ -41,6 +41,12 @@ components:
       in: path
       required: true
       schema: { type: string, pattern: "^[a-f0-9]{24}$" }
+  responses:
+    Problem:
+      description: Error.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
   schemas:
     Problem:
       type: object
@@ -391,11 +397,4 @@ paths:
       security: []
       responses:
         "200": { description: Mongo reachable. }
-        "503": { description: Mongo unreachable. }
-
-responses:
-  Problem:
-    description: Error.
-    content:
-      application/problem+json:
-        schema: { $ref: "#/components/schemas/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
