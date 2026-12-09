@@ -1,0 +1,67 @@
+# Developer entry points (REQ-OPS-008 to REQ-OPS-013). Recipes run under POSIX sh.
+# On Windows, run make from Git Bash (or inside Claude Code). PowerShell is not supported.
+# Git Bash does not ship GNU make; install it (winget package ezwinports.make) and open a new shell.
+SHELL := sh
+.DEFAULT_GOAL := check-fast
+
+PRODUCT := packages/engine packages/probe packages/common apps/api apps/worker
+
+.PHONY: setup check-fast check test test-contracts test-openapi test-engine bench-count bench-variants bench-labels eval-detect eval-fix ci-local up down
+
+# REQ-OPS-008: install the workspace.
+setup:
+	uv sync
+
+# REQ-OPS-008: fast gate, budget under 30 s. Pytest exit 5 (no tests collected) is a pass.
+check-fast:
+	uv run ruff check $(PRODUCT)
+	uv run ruff format --check $(PRODUCT)
+	uv run pyright
+	uv run pytest -q -m "not slow" || { rc=$$?; [ $$rc -eq 5 ] || exit $$rc; }
+
+# REQ-OPS-009: everything that exists.
+check: check-fast
+	$(MAKE) test test-contracts test-openapi test-engine bench-count ci-local
+
+# REQ-OPS-009: full pytest run.
+test:
+	uv run pytest -q || { rc=$$?; [ $$rc -eq 5 ] || exit $$rc; }
+
+test-contracts:
+	@echo "test-contracts: not yet implemented (T002)"
+
+test-openapi:
+	@echo "test-openapi: not yet implemented (T003)"
+
+test-engine:
+	@echo "test-engine: not yet implemented (T010)"
+
+bench-count:
+	@echo "bench-count: not yet implemented (T030)"
+
+bench-variants:
+	@echo "bench-variants: not yet implemented (T036)"
+
+# REQ-OPS-012: regenerate mutation variants and labels (implemented in T035).
+bench-labels:
+	@echo "bench-labels: not yet implemented (T035)"
+
+# REQ-OPS-010: detection eval; RULE=<id> reports one rule only (implemented in T080).
+eval-detect:
+	@echo "eval-detect$(if $(RULE), RULE=$(RULE),): not yet implemented (T080)"
+
+# REQ-OPS-011: fix eval; SUITE and MODEL are validated before anything starts.
+eval-fix:
+	@case "$(SUITE)" in smoke|full) ;; *) echo "SUITE must be smoke or full (got '$(SUITE)')" >&2; exit 2 ;; esac
+	@case "$(MODEL)" in gemini|claude) ;; *) echo "MODEL must be gemini or claude (got '$(MODEL)')" >&2; exit 2 ;; esac
+	@echo "eval-fix SUITE=$(SUITE) MODEL=$(MODEL): not yet implemented (T082)"
+
+ci-local:
+	@echo "ci-local: not yet implemented (T005)"
+
+# REQ-OPS-013: local MongoDB.
+up:
+	docker compose up -d mongo
+
+down:
+	docker compose down

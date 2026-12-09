@@ -1,5 +1,5 @@
 # T001 — Scaffold the monorepo and tooling
-Status: todo
+Status: done
 Spec: specs/01-architecture.md#stack-constraints (REQ-ARCH-012); specs/08-api-web-ops.md (REQ-OPS-001, REQ-OPS-008 to REQ-OPS-013)
 Depends on: none
 Track: ops

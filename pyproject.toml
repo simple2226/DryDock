@@ -1,0 +1,49 @@
+[project]
+name = "drydock"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "drydock-engine",
+    "drydock-probe",
+    "drydock-common",
+    "drydock-api",
+    "drydock-worker",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "pyright>=1.1.390",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+drydock-engine = { workspace = true }
+drydock-probe = { workspace = true }
+drydock-common = { workspace = true }
+drydock-api = { workspace = true }
+drydock-worker = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/engine", "packages/probe", "packages/common", "apps/api", "apps/worker"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+markers = ["slow: excluded from make check-fast"]
+testpaths = ["packages", "apps"]
+# importlib mode lets test files share basenames across packages without a clash.
+addopts = "--import-mode=importlib"
+
+[tool.pyright]
+include = ["packages/engine", "packages/probe", "packages/common", "apps/api", "apps/worker"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
