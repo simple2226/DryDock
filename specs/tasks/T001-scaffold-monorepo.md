@@ -26,6 +26,9 @@ Create the uv workspace with the five Python product packages (`drydock-engine`,
 ## Check
 `make setup && make check`
 
+## Notes
+- Cross-platform fix (after review): the scaffold tests locate `make` with `shutil.which`, inherit `os.environ` for the child process (Windows needs SystemRoot and ComSpec), and skip with "make not installed" when `make` is missing. With `CI=true` a missing `make` fails the test instead of skipping. The Stop hook (`scripts/hooks/stop_check.py`) follows the same rule: no `make` on PATH prints one line and exits 2.
+
 ## Out of scope
 - Any application logic.
 - CI workflow files (T005).

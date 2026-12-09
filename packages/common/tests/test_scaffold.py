@@ -7,7 +7,9 @@ Target tests read the commands that `make -n` prints, so they check what each re
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -44,10 +46,22 @@ REQUIRED_ENV = [
 ]
 
 
+def locate_make() -> str:
+    """Find GNU make on PATH. Skip when it is missing, but fail when CI=true so CI cannot skip."""
+    make = shutil.which("make")
+    if make is None:
+        if os.environ.get("CI") == "true":
+            pytest.fail("make not found on PATH (CI=true, so this must not be skipped)")
+        pytest.skip("make not installed; install GNU make or restart the terminal")
+    return make
+
+
 def run_make(*args: str) -> subprocess.CompletedProcess[str]:
+    # Inherit the full environment (SystemRoot, ComSpec, PATH...) so Windows child processes work.
     return subprocess.run(
-        ["make", *args],
+        [locate_make(), *args],
         cwd=ROOT,
+        env=os.environ.copy(),
         capture_output=True,
         text=True,
         check=False,
