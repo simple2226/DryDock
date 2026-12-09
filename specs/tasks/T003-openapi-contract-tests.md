@@ -1,4 +1,5 @@
 # T003 — OpenAPI contract tests
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-API-001 to REQ-API-011); specs/02-contracts/openapi.yaml
 Depends on: T001
 Track: ops

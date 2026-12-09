@@ -1,4 +1,5 @@
 # T061 — Correlate stage (confirmed vs likely)
+Status: todo
 Spec: specs/00-product.md (REQ-PRD-004); seed §3.1 step 6
 Depends on: T004, T056
 Track: platform

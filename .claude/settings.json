@@ -4,6 +4,6 @@
   "permissions": {
     "allow": ["Bash(git status)", "Bash(git diff*)", "Bash(git add *)", "Bash(git commit *)", "Bash(ls*)"],
     "ask":   ["Bash(git push *)"],
-    "deny":  ["Read(./.env)", "Read(./.env.*)"]
+    "deny":  ["Read(./.env)", "Read(./.env.*)", "Read(./bench/holdout/**)"]
   }
 }

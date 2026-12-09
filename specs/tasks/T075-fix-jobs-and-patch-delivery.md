@@ -1,4 +1,5 @@
 # T075 — Fix job endpoints and patch delivery
+Status: todo
 Spec: specs/00-product.md (REQ-PRD-006, REQ-PRD-007); specs/08-api-web-ops.md (REQ-API-004, REQ-API-005)
 Depends on: T004, T050, T051, T053, T058, T073
 Track: agents

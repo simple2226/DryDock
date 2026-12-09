@@ -1,4 +1,5 @@
 # T022 — Rule DD-LEAK (sensitive fields returned)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-020); seed §4.2
 Depends on: T004, T010, T014
 Track: engine

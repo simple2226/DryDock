@@ -1,4 +1,5 @@
 # T017 — Rule DD-NOSQLI (operator injection)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-015); seed §4.2
 Depends on: T004, T010, T014
 Track: engine

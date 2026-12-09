@@ -1,4 +1,5 @@
 # T036 — Mutation templates B and the ≥100 variant target
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-005, REQ-EVAL-006, REQ-EVAL-007)
 Depends on: T004, T035
 Track: bench

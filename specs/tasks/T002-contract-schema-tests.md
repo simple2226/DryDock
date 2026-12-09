@@ -1,4 +1,5 @@
 # T002 — Contract schema tests
+Status: todo
 Spec: specs/02-contracts/README.md; specs/04-config-dsl.md (REQ-DSL-011); specs/03-engine.md (REQ-ENG-012); specs/05-agents.md (REQ-AGT-012); specs/06-evals.md (REQ-EVAL-003, REQ-EVAL-014)
 Depends on: T001
 Track: ops

@@ -1,4 +1,5 @@
 # T095 — Shared report page (public, redacted)
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-005); specs/07-security.md (REQ-SEC-005)
 Depends on: T004, T090
 Track: web

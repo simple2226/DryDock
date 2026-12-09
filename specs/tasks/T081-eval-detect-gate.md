@@ -1,4 +1,5 @@
 # T081 — Detection CI gate
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-012, REQ-EVAL-013, REQ-EVAL-028); specs/00-product.md (REQ-PRD-011)
 Depends on: T004, T080
 Track: evals

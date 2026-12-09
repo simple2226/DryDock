@@ -25,7 +25,7 @@ Interfaces are frozen in `specs/02-contracts/engine-api.md`.
   *Why:* stated limitation (seed §4.4). *Verify:* fixture asserts `confidence == low`.
 
 ## Rule protocol and findings
-- **REQ-ENG-009** — A rule implements `id`, `title`, `severity_default`, `owasp`, `cwe`, and `check(index, files, config) -> list[Finding]`. Each built-in rule lives in one file under `packages/engine/rules/`.
+- **REQ-ENG-009** — A rule implements `id`, `title`, `severity_default`, `owasp`, `cwe`, and `check(index, files, config) -> list[Finding]`. Each built-in rule lives in one file under `packages/engine/drydock_engine/rules/`.
   *Verify:* a registry test asserts every rule module exposes the protocol.
 - **REQ-ENG-010** — `Finding.fingerprint` is a hash of `rule_id`, file, route (method and path) and the normalised snippet. It is identical across two scans of the same code and changes when the route changes.
   *Verify:* golden test: whitespace-only edits keep the fingerprint; renaming the route changes it.

@@ -1,4 +1,5 @@
 # T010 — Route indexer core
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-002, REQ-ENG-003, REQ-ENG-004, REQ-ENG-005)
 Depends on: T004
 Track: engine

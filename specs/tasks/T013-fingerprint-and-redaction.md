@@ -1,4 +1,5 @@
 # T013 — Fingerprint, redaction and finding construction
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-010, REQ-ENG-011, REQ-ENG-012); specs/02-contracts/engine-api.md
 Depends on: T004
 Track: engine

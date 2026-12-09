@@ -1,4 +1,5 @@
 # T014 — Rule protocol, registry and run_rules
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-001, REQ-ENG-009); specs/02-contracts/engine-api.md
 Depends on: T004, T010, T013
 Track: engine

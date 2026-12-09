@@ -1,4 +1,5 @@
 # T107 — README, threat model and acceptance checks
+Status: todo
 Spec: specs/00-product.md (REQ-PRD-002); specs/03-engine.md (REQ-ENG-025); seed §14
 Depends on: T081, T097, T104
 Track: ops

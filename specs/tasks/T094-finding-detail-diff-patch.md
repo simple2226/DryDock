@@ -1,4 +1,5 @@
 # T094 — Finding detail: evidence, diff viewer, verification and patch download
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-004); specs/00-product.md (REQ-PRD-006, REQ-PRD-007)
 Depends on: T004, T090
 Track: web

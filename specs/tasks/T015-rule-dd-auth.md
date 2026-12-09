@@ -1,4 +1,5 @@
 # T015 — Rule DD-AUTH (route without auth)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-013); seed §4.2
 Depends on: T004, T012, T014
 Track: engine

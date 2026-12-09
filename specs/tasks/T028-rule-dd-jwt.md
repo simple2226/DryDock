@@ -1,4 +1,5 @@
 # T028 — Extra rule DD-JWT (token configuration)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-022)
 Depends on: T004, T014
 Track: engine

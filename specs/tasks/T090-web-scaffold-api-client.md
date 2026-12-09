@@ -1,4 +1,5 @@
 # T090 — Web scaffold, API client, CSRF header and polling hook
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-006, REQ-WEB-007, REQ-WEB-010); specs/01-architecture.md (REQ-ARCH-004, REQ-ARCH-014)
 Depends on: T004
 Track: web

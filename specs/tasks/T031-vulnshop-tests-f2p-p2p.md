@@ -1,4 +1,5 @@
 # T031 — vulnshop test suite (P2P) and exploit tests (F2P)
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-001, REQ-EVAL-014); seed §9.1
 Depends on: T004, T030
 Track: bench

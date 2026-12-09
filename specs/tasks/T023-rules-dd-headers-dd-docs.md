@@ -1,4 +1,5 @@
 # T023 — Rules DD-HEADERS and DD-DOCS (deferred behind the MVP gate)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-024)
 Depends on: T004, T014
 Track: engine

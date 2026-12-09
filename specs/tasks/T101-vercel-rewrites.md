@@ -1,4 +1,5 @@
 # T101 — Vercel rewrite and static web config
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-OPS-004); specs/01-architecture.md (REQ-ARCH-004); docs/decisions/ADR-004-same-origin-cookie-sessions.md
 Depends on: T090, T102
 Track: ops

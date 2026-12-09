@@ -1,4 +1,5 @@
 # T105 — Deploy vulnshop as the labelled demo target
+Status: todo
 Spec: specs/06-evals.md (§9.1 live demo target); specs/08-api-web-ops.md (REQ-OPS-004)
 Depends on: T030, T102
 Track: ops

@@ -1,4 +1,5 @@
 # T070 — LLM adapter: two providers, costs, throttle, budget and free-tier guard
+Status: todo
 Spec: specs/05-agents.md (REQ-AGT-001 to REQ-AGT-009); specs/02-contracts/mongo-schemas.md (llm_calls)
 Depends on: T004, T050
 Track: agents

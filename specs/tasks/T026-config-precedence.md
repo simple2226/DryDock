@@ -1,4 +1,5 @@
 # T026 — Config precedence across default, file and UI
+Status: todo
 Spec: specs/04-config-dsl.md (REQ-DSL-003)
 Depends on: T004, T024, T025
 Track: engine

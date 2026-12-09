@@ -1,4 +1,5 @@
 # T054 — SSRF-safe HTTP client and audit log
+Status: todo
 Spec: specs/07-security.md (REQ-SEC-001, REQ-SEC-002); specs/02-contracts/mongo-schemas.md (audit_log); docs/decisions/ADR-008-owner-verified-probing.md
 Depends on: T004
 Track: platform

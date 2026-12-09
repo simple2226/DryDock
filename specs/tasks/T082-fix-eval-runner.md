@@ -1,4 +1,5 @@
 # T082 — Fix-eval runner (fresh containers, F2P/P2P)
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-014, REQ-EVAL-015, REQ-EVAL-016, REQ-EVAL-017); docs/decisions/ADR-006-never-execute-scanned-code.md
 Depends on: T004, T031, T034, T036, T037, T038, T073
 Track: evals

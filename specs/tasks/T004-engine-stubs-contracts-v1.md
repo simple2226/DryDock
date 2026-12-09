@@ -1,4 +1,5 @@
 # T004 — Engine type stubs and the contracts-v1 tag
+Status: todo
 Spec: specs/02-contracts/engine-api.md; specs/03-engine.md (REQ-ENG-001)
 Depends on: T002, T003
 Track: ops

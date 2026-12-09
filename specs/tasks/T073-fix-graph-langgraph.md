@@ -1,4 +1,5 @@
 # T073 — Fix agent graph (LangGraph), budgets, checkpointer and prompts
+Status: todo
 Spec: specs/05-agents.md (REQ-AGT-012, REQ-AGT-015, REQ-AGT-018 to REQ-AGT-021, REQ-AGT-031)
 Depends on: T004, T050, T070, T071, T072, T074
 Track: agents

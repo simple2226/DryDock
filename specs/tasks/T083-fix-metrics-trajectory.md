@@ -1,4 +1,5 @@
 # T083 — Fix-eval metrics and trajectory logging
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-019 to REQ-EVAL-023)
 Depends on: T004, T082
 Track: evals

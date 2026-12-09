@@ -1,4 +1,5 @@
 # T056 — Probe stage (OpenAPI-driven checks, CORS reflection)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-017 live part, REQ-ENG-024); specs/07-security.md (REQ-SEC-002); seed §5
 Depends on: T004, T054
 Track: platform

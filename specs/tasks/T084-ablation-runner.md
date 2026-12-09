@@ -1,4 +1,5 @@
 # T084 — Ablation runner
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-026, REQ-EVAL-027); seed §9.5
 Depends on: T004, T076, T082, T085
 Track: evals

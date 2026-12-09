@@ -1,4 +1,5 @@
 # T071 — Redaction and untrusted-content wrapping for LLM inputs
+Status: todo
 Spec: specs/05-agents.md (REQ-AGT-010, REQ-AGT-011); specs/07-security.md (REQ-SEC-004, REQ-SEC-005)
 Depends on: T004, T020
 Track: agents

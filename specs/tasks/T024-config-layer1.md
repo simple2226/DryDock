@@ -1,4 +1,5 @@
 # T024 — Config Layer 1 (policy) loader and validation
+Status: todo
 Spec: specs/04-config-dsl.md (REQ-DSL-001, REQ-DSL-002, REQ-DSL-004, REQ-DSL-005)
 Depends on: T004
 Track: engine

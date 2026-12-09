@@ -1,4 +1,5 @@
 # T021 — Rule DD-BUNDLE (secrets shipped to browsers)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-019); seed §4.2
 Depends on: T004, T014, T020
 Track: engine

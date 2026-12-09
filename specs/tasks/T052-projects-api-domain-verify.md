@@ -1,4 +1,5 @@
 # T052 — Projects API and domain verification
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-API-002, REQ-API-011); specs/00-product.md (REQ-PRD-010 precondition); specs/07-security.md (REQ-SEC-006); seed §5
 Depends on: T004, T050, T051, T054
 Track: platform

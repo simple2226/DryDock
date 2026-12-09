@@ -1,4 +1,5 @@
 # T087 — Fix-eval smoke gate in CI (path-filtered)
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-029); specs/08-api-web-ops.md (REQ-OPS-005)
 Depends on: T004, T082, T083
 Track: evals

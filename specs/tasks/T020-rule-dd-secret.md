@@ -1,4 +1,5 @@
 # T020 — Rule DD-SECRET (hardcoded secrets) and the secret catalog
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-018, REQ-ENG-011); seed §4.2
 Depends on: T004, T013, T014
 Track: engine

@@ -1,4 +1,5 @@
 # T019 — Rule DD-CORS (static CORS misconfiguration)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-017); seed §4.2
 Depends on: T004, T011, T014
 Track: engine

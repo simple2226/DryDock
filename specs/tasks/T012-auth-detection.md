@@ -1,4 +1,5 @@
 # T012 — Auth dependency detection
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-007, REQ-ENG-008); specs/04-config-dsl.md (REQ-DSL-001 for `auth_dependencies`)
 Depends on: T004, T010
 Track: engine

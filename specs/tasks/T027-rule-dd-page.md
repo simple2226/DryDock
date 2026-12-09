@@ -1,4 +1,5 @@
 # T027 — Extra rule DD-PAGE (unbounded results)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-021)
 Depends on: T004, T010, T014
 Track: engine

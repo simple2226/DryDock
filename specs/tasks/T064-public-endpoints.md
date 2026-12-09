@@ -1,4 +1,5 @@
 # T064 — Public endpoints: evals, health and readiness
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-API-007, REQ-API-008); specs/02-contracts/openapi.yaml
 Depends on: T004, T050
 Track: platform

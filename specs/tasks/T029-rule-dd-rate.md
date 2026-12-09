@@ -1,4 +1,5 @@
 # T029 — Extra rule DD-RATE (no limiter on auth or LLM endpoints)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-023)
 Depends on: T004, T014
 Track: engine

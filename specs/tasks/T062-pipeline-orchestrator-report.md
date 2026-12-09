@@ -1,4 +1,5 @@
 # T062 — Scan pipeline orchestrator and report stage
+Status: todo
 Spec: specs/01-architecture.md (REQ-ARCH-005, REQ-ARCH-006, REQ-ARCH-007); specs/00-product.md (REQ-PRD-003)
 Depends on: T004, T010, T014, T024, T026, T050, T055, T056, T057, T061
 Track: platform

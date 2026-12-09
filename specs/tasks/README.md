@@ -6,6 +6,7 @@ Generated from the `Depends on:` line of each task file (review of 2026-12-09). 
 - A task depends on another only when its own code or tests import, call or run that task's implementation or data.
 - Every task that writes application code depends on T004 (`contracts-v1`). After that gate, tracks code against `specs/02-contracts` and the T004 stubs, not against other tracks' implementations.
 - Reading a frozen contract file is not a dependency; the contract is already written.
+- Status values: `todo`, `in-progress`, `done`, `blocked`. The `Status:` line in each task file is the source of truth. PROGRESS.md is edited only on main.
 - Infrastructure tasks depend only on what they configure.
 - Gate edges (to T001 to T005) are not counted as cross-track. The cross-track list below holds every other edge that crosses a track boundary, so each one can be checked.
 

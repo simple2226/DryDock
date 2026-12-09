@@ -1,4 +1,5 @@
 # T057 — Bundle stage (passive JS fetch and secret scan)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-019); specs/01-architecture.md (REQ-ARCH-005); seed §3.1 step 4
 Depends on: T004, T054
 Track: platform

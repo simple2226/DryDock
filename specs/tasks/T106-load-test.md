@@ -1,4 +1,5 @@
 # T106 — Load test: scan time and API throughput
+Status: todo
 Spec: specs/00-product.md (REQ-PRD-014); specs/06-evals.md (REQ-EVAL-024)
 Depends on: T062, T102
 Track: ops

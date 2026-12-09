@@ -1,4 +1,5 @@
 # T092 — Project detail: domain verification, AI opt-in and policy editor
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-002, REQ-WEB-009); specs/04-config-dsl.md (REQ-DSL-003)
 Depends on: T004, T090
 Track: web

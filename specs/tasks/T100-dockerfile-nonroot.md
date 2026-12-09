@@ -1,4 +1,5 @@
 # T100 — Dockerfile: one image, two commands, non-root, read-only root
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-OPS-003); specs/07-security.md (REQ-SEC-003); specs/01-architecture.md (REQ-ARCH-003)
 Depends on: T001
 Track: ops

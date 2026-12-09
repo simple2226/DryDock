@@ -1,4 +1,5 @@
 # T093 — Scan view: stage progress and filterable findings
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-003, REQ-WEB-006)
 Depends on: T004, T090
 Track: web

@@ -1,4 +1,5 @@
 # T030 — Benchmark app: vulnshop (15 seeded vulnerabilities)
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-001); seed §9.1
 Depends on: T004
 Track: bench

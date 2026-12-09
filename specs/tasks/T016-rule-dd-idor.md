@@ -1,4 +1,5 @@
 # T016 — Rule DD-IDOR (object access by path id)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-014); seed §4.2
 Depends on: T004, T012, T014
 Track: engine

@@ -1,4 +1,5 @@
 # T055 — Fetch stage (anonymous clone with caps)
+Status: todo
 Spec: specs/07-security.md (REQ-SEC-003); specs/00-product.md (REQ-PRD-005 not affected); seed §3.1 step 1
 Depends on: T004
 Track: platform

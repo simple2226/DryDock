@@ -23,8 +23,8 @@ Source: `specs/_seed.md` §9, §1.7, §14. The benchmark is the product's eviden
   *Verify:* PROGRESS.md lists the gap until a template is added.
 
 ## Holdout
-- **REQ-EVAL-009** — Holdout variants are generated from `HOLDOUT_SEED` into `bench/holdout/`. The seed is never committed. Claude Code's deny list blocks reading `bench/holdout/**` (configured in `.claude/settings.json`). Holdout is generated only for the final evaluation run.
-  *Verify:* `.claude/settings.json` contains the deny rule (T005); CI check that `bench/holdout/` is in `.gitignore`.
+- **REQ-EVAL-009** — Holdout structure, in four parts. (1) `bench/holdout/` is git-ignored. (2) It is generated only by the final evaluation run, from `HOLDOUT_SEED`, which lives in `.env` (git-ignored) and is never in the repository. (3) The final run deletes `bench/holdout/` when it finishes, including on failure. (4) `.claude/settings.json` denies `Read(./bench/holdout/**)` as defence in depth. The deny rule is best-effort: Claude Code applies `Read` deny rules to Grep and Glob, but not to shell commands. Parts (1) to (3) are the guarantee.
+  *Verify:* CI check that `git check-ignore bench/holdout/x` succeeds (T005); a test that the final-run path removes `bench/holdout/` on exit, including on failure (T037); `.claude/settings.json` contains the Read deny (T005).
 
 ## Fixture secrets
 - **REQ-EVAL-010** — Fixture secrets are stored as placeholders (for example `{{FAKE_STRIPE_LIVE}}`) and rendered at eval time. Rendered values match the engine regexes. The committed files do not trigger GitHub push protection.

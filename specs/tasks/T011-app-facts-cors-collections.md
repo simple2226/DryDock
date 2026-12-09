@@ -1,4 +1,5 @@
 # T011 — App-level facts: CORS, routers, Mongo collections
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-006)
 Depends on: T004, T010
 Track: engine

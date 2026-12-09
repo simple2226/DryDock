@@ -1,4 +1,5 @@
 # T018 — Rule DD-MASS (mass assignment)
+Status: todo
 Spec: specs/03-engine.md (REQ-ENG-016); seed §4.2
 Depends on: T004, T010, T014
 Track: engine

@@ -1,4 +1,5 @@
 # T102 — Railway services: API and worker from one image
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-OPS-003, REQ-OPS-004); docs/decisions/ADR-015-railway-vercel-hosting.md
 Depends on: T100
 Track: ops

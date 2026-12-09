@@ -1,4 +1,5 @@
 # T034 — Labels for vulnshop and label validation
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-003, REQ-EVAL-004); specs/02-contracts/label.schema.json
 Depends on: T004, T030, T031
 Track: bench

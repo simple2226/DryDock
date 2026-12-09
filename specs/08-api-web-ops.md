@@ -66,6 +66,19 @@ Source: `specs/_seed.md` §3, §11, §12, §13. Surface is frozen in `specs/02-c
 - **REQ-OPS-007** — The `llm_calls` collection feeds the metrics page and is retained for 90 days (TTL index).
   *Verify:* index test.
 
+- **REQ-OPS-008** — `make setup` runs `uv sync` and succeeds on a clean checkout. `make check-fast` runs ruff check, ruff format --check, pyright on the product packages, and `pytest -m "not slow"`. It exits 0 on a green tree and finishes in under 30 s.
+  *Verify:* `make setup` on a clean clone; `make check-fast` timed in CI, failing if over 30 s.
+- **REQ-OPS-009** — `make check` runs `check-fast` plus every other suite that exists (test, test-contracts, test-openapi, test-engine, bench-count, ci-local). `make test` runs pytest. Pytest exit code 5 (no tests collected) counts as success until the first test lands.
+  *Verify:* `make check` exits 0 on the scaffold and fails when a suite fails.
+- **REQ-OPS-010** — `make eval-detect` runs the detection eval. With `RULE=<id>` it reports only that rule's row. An unknown rule id exits 2.
+  *Verify:* `make eval-detect RULE=DD-AUTH` prints one rule row; `RULE=DD-NOPE` exits 2.
+- **REQ-OPS-011** — `make eval-fix SUITE=smoke|full MODEL=gemini|claude` runs the fix eval. Missing or other values exit 2. The runner prints its cost estimate and remaining budget before it starts, and refuses to start over budget (REQ-EVAL-018).
+  *Verify:* `make eval-fix` with no arguments exits 2 and starts no containers.
+- **REQ-OPS-012** — `make bench-labels` regenerates every mutation variant and its label from the templates. The output is deterministic: running it twice changes nothing. Labels are never edited by hand.
+  *Verify:* run twice and diff; a hand-edited label fails `bench/labels/check.py`.
+- **REQ-OPS-013** — `make up` starts local MongoDB with `docker compose up -d mongo`. `make down` stops it. The compose file defines one `mongo` service with a named volume.
+  *Verify:* `make up`, then a ping to the port succeeds, then `make down`.
+
 ## Non-goals
 - Custom domains (platform subdomains only, seed §2).
 - Multi-tenant admin console.

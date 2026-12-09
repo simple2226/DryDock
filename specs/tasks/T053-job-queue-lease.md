@@ -1,4 +1,5 @@
 # T053 — Lease-based job queue
+Status: todo
 Spec: specs/01-architecture.md (REQ-ARCH-008, REQ-ARCH-009, REQ-ARCH-010, REQ-ARCH-011); docs/decisions/ADR-003-mongo-lease-queue.md
 Depends on: T004, T050
 Track: platform

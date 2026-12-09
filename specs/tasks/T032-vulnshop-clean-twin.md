@@ -1,4 +1,5 @@
 # T032 — Clean twin: vulnshop-clean
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-002); seed §9.1
 Depends on: T004, T030
 Track: bench

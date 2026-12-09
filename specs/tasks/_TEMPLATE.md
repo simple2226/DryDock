@@ -1,4 +1,5 @@
 # Txxx — <title>
+Status: todo
 Spec: specs/<file>.md#<anchor> (REQ-…)
 Depends on: Txxx, …
 Track: engine | bench | platform | agents | evals | web | ops

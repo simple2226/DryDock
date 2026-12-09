@@ -1,4 +1,5 @@
 # T033 — vulnshop database acceptance on mongomock-motor
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-031, REQ-EVAL-032); docs/decisions/ADR-014-bench-test-database.md
 Depends on: T004, T031
 Track: bench

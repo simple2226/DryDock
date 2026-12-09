@@ -1,4 +1,5 @@
 # T059 — Findings API: dismiss and verify-live
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-API-004); specs/00-product.md (REQ-PRD-008, REQ-PRD-010)
 Depends on: T004, T050, T051, T053
 Track: platform

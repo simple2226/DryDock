@@ -1,4 +1,5 @@
 # T104 — Dogfood scan in CI
+Status: todo
 Spec: specs/07-security.md (REQ-SEC-014); specs/08-api-web-ops.md (REQ-OPS-005)
 Depends on: T005, T062, T100
 Track: ops

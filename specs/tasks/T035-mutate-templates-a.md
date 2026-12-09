@@ -1,4 +1,5 @@
 # T035 — Mutation templates A: AUTH-DROP, IDOR-DROP-OWNER, NOSQLI-RAWDICT, MASS-DUMP
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-005, REQ-EVAL-006, REQ-EVAL-007)
 Depends on: T004, T032
 Track: bench
@@ -14,6 +15,8 @@ Implement four mutation templates applied to `vulnshop-clean`. Each template has
 - [ ] Variants re-parse with `ast.parse` (REQ-EVAL-006)
 - [ ] Each template generates its exploit test (REQ-EVAL-006)
 - [ ] Unit test per template (REQ-EVAL-005)
+- [ ] `make bench-labels` is implemented here. It regenerates every mutation variant and its label from the templates, deterministically, and fails if a label differs from its generated form (REQ-OPS-012). T036 extends it to all seven templates
+- [ ] Makefile target `bench-labels` is added to the Makefile that T001 created (Touches includes `Makefile`)
 - [ ] Tests cite the REQ ids they prove
 
 ## Check

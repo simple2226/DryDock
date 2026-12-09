@@ -1,4 +1,5 @@
 # T038 — Fixture secret templating
+Status: todo
 Spec: specs/06-evals.md (REQ-EVAL-010); docs/decisions/ADR-013-holdout-and-fixture-secrets.md
 Depends on: T004, T030
 Track: bench

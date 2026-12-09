@@ -1,4 +1,5 @@
 # T091 — Sign-in and projects list pages
+Status: todo
 Spec: specs/08-api-web-ops.md (REQ-WEB-001)
 Depends on: T004, T090
 Track: web
