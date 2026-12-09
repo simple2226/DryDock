@@ -16,11 +16,11 @@ The seed fixes the decisions in `specs/_seed.md`. The following four were not sp
 **Alternatives:** a `patches` collection (one more collection and index to manage); object storage (unnecessary at this size).
 **Consequences:** the job document can be read in one query. If the 80-line limit is ever raised, this decision must be revisited, because Mongo's 16 MB document limit then becomes relevant.
 
-## 3. Page size clamped to 100, not rejected
-**Decision:** a list request with `limit` above 100 is clamped to 100, and the response reports the clamped value. REQ-API-010.
-**Context:** the seed says "maximum page size of 100" without saying what happens above it.
-**Alternatives:** return 400 for `limit > 100`. Clamping keeps clients working when they ask for a generous number.
-**Consequences:** clients that send a larger limit get fewer items than they asked for. The response makes this visible.
+## 3. Page size above 100 is rejected with 422, not clamped
+**Decision:** a list request with `limit` above 100 is rejected with `422` as `application/problem+json`. Nothing is clamped. REQ-API-010. This amends the earlier clamp decision; `openapi.yaml` (`maximum: 100`) was frozen at contracts-v1 and is unchanged.
+**Context:** the seed says "maximum page size of 100" without saying what happens above it. The frozen contract already declares `maximum: 100`, so the contract decides the behaviour, and no v2 is needed.
+**Alternatives:** clamp to 100 and report the clamped value (the earlier decision, dropped because it contradicts the frozen contract's validation); return 400 (rejected in favour of the 422 problem response the contract already uses for validation errors).
+**Consequences:** clients that send a larger limit get an error they can fix, not a silently shorter page. The list operations in `openapi.yaml` do not list a 422 response yet; their `limit` maximum already implies one. Declaring it is a documentation change that needs its own decision.
 
 ## 4. `status` (classification) and `state` (lifecycle) are separate fields
 **Decision:** `Finding.status` is the classification, `likely | confirmed | dismissed` as the seed defines it. The engine and the correlate stage set `likely` or `confirmed`. The API sets `dismissed` only when a user dismisses a finding, and in the same write sets `state = DISMISSED`. `Finding.state` is the lifecycle `OPEN | PATCH_PROPOSED | PATCH_VERIFIED | PATCH_FAILED | RESOLVED | FIXED_LIVE | DISMISSED` and is set by the API and the fix flow. `finding.schema.json` and `mongo-schemas.md` say the same.

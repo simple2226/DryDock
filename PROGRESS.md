@@ -22,7 +22,7 @@ Wave 0 done and `contracts-v1` tagged (commit `6e272ff`). Next: Wave 1 remaining
 - Tasks: 80 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency layers: 11 (0–10), down from 15 after the dependency review. Critical path: 11 tasks, T001 → T002 → T004 → T030 → T032 → T035 → T036 → T037 → T082 → T083 → T086. MVP: 75 of 80.
 
 ## In progress
-- Wave 0 is complete. Open items: T100 (Wave 1) and T102 (Wave 2) have not started; the CI `eval-fix` smoke gate from REQ-OPS-005 is not yet placed in any task (flagged in T005).
+- Wave 0 is complete. Open items: T100 (Wave 1) and T102 (Wave 2) have not started; the CI `eval-fix` smoke gate from REQ-OPS-005 belongs to T104 (depends on T082); T087 also lists a path-filtered smoke gate, to be consolidated.
 
 ## Blocked / open questions
 - **Bench database (T033, ADR-014):** resolved in review. vulnshop uses Motor on purpose, so `mongomock-motor` fits. T033 still has to confirm it runs the suite; the fallback is a Mongo container with no egress.
@@ -35,7 +35,7 @@ Wave 0 done and `contracts-v1` tagged (commit `6e272ff`). Next: Wave 1 remaining
 - Fix jobs store their patch in `jobs.result`. Seed does not name where patches are stored.
 - Session token and share token are stored hashed; share-token hashing and salting are the spec's choice.
 - Rate-limit and quota numbers beyond seed §10 are not added.
-- `Idempotency-Key` replays return the same scan id (REQ-API-003); the clamp for page size above 100 is a choice (REQ-API-010).
+- `Idempotency-Key` replays return the same scan id (REQ-API-003); page size above 100 is rejected with 422, not clamped (REQ-API-010, ADR-016 item 3).
 - Waves are dependency layers computed from the `Depends on:` lines, not the seed's "wave 0 = scaffolding + contracts" label. Wave 0 holds only T001; T004 (`contracts-v1`) is in wave 2.
 - Dependency rule (review amendment): a task depends on another only when its code or tests import, call or run that task's implementation or data. Code that targets the contract depends on T004 only. Details and cross-track edges are in `specs/tasks/README.md`.
 
@@ -54,7 +54,7 @@ Wave 0 done and `contracts-v1` tagged (commit `6e272ff`). Next: Wave 1 remaining
 - AI opt-in; no free tier for user code in production — [ADR-012](docs/decisions/ADR-012-ai-opt-in-and-free-tier-policy.md)
 - Holdout and fixture secrets — [ADR-013](docs/decisions/ADR-013-holdout-and-fixture-secrets.md)
 - Bench test database: vulnshop on mongomock-motor (Motor), DryDock on PyMongo — [ADR-014](docs/decisions/ADR-014-bench-test-database.md)
-- Spec-phase choices: llm_calls 90-day TTL, patches in jobs.result, page size clamp, status vs state — [ADR-016](docs/decisions/ADR-016-spec-phase-choices.md)
+- Spec-phase choices: llm_calls 90-day TTL, patches in jobs.result, page size rejected above 100 (422), status vs state — [ADR-016](docs/decisions/ADR-016-spec-phase-choices.md)
 - Railway API and worker, Vercel web — [ADR-015](docs/decisions/ADR-015-railway-vercel-hosting.md)
 
 ## Session log

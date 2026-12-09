@@ -320,6 +320,14 @@ def test_ci_lint_job_runs_the_boundary_and_guard_checks() -> None:
     assert any("make ci-local" in step for step in steps)
 
 
+def test_ci_lint_job_sets_ci_true() -> None:
+    """REQ-OPS-005: the lint job runs with CI=true, so a missing make fails tests rather than
+    skipping them, and the guards run on the GitHub runner, not only locally."""
+    lint = _load_ci()["jobs"]["lint-and-types"]
+    assert lint["runs-on"] == "ubuntu-latest"
+    assert str(lint.get("env", {}).get("CI")) == "true"
+
+
 def test_ci_pip_audit_audits_the_locked_dependencies() -> None:
     """REQ-SEC-013: pip-audit reads the project's locked dependencies, not its own environment."""
     steps = [str(step.get("run", "")) for step in _load_ci()["jobs"]["pip-audit"]["steps"]]

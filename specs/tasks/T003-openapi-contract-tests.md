@@ -24,5 +24,5 @@ Validate `openapi.yaml` as OpenAPI 3.1 and make the route list machine-readable,
 - Implementing the endpoints.
 
 ## Notes (deferred to implementing tasks)
-- REQ-API-010 says a `limit` above 100 is clamped and the response says so, but `openapi.yaml` declares `maximum: 100`, which a validating server would reject instead of clamping. The list-endpoint task must settle this and update the contract.
+- Settled (decision): REQ-API-010 now rejects a `limit` above 100 with 422 problem+json, matching `maximum: 100` in `openapi.yaml`. See ADR-016 item 3. The list operations do not declare a 422 yet; declaring it would be a documentation change with its own decision.
 - REQ-API-009 requires `type`, `title`, `status`, `detail` and `instance` in Problem. The test checks only that error responses reference the Problem schema, not its fields. Add a field check when the error handler (T051 or the first endpoint task) lands.

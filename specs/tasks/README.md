@@ -193,27 +193,27 @@ Lanes (one worktree per track; tasks in one lane run one after another in that w
 | T076 | dd-agents | opus/high | T004, T050, T070, T071 | no | Triage node (opt-in, Claude Haiku 5.5 in production) |
 | T080 | dd-evals | opus/high | T004, T010, T014, T032, T034, T036 | yes | Detection eval runner (`make eval-detect`) |
 
-### Wave 8 (5 tasks)
+### Wave 8 (4 tasks)
 
 Lanes (one worktree per track; tasks in one lane run one after another in that worktree, lanes run in parallel):
 
 - dd-agents: T075
 - dd-evals: T081, T082
-- dd-ops: T104, T106
+- dd-ops: T106
 
 | Task | Worktree | Model/effort | Depends on | MVP | Title |
 |---|---|---|---|---|---|
 | T075 | dd-agents | opus/high | T004, T050, T051, T053, T058, T073 | yes | Fix job endpoints and patch delivery |
 | T081 | dd-evals | opus/high | T004, T080 | yes | Detection CI gate |
 | T082 | dd-evals | opus/high | T004, T031, T034, T036, T037, T038, T073 | yes | Fix-eval runner (fresh containers, F2P/P2P) |
-| T104 | dd-ops | sonnet/medium | T005, T062, T100 | yes | Dogfood scan in CI |
 | T106 | dd-ops | sonnet/medium | T062, T102 | yes | Load test: scan time and API throughput |
 
-### Wave 9 (3 tasks)
+### Wave 9 (4 tasks)
 
 Lanes (one worktree per track; tasks in one lane run one after another in that worktree, lanes run in parallel):
 
 - dd-evals: T083, T084
+- dd-ops: T104
 - dd-web: T097
 
 | Task | Worktree | Model/effort | Depends on | MVP | Title |
@@ -221,6 +221,7 @@ Lanes (one worktree per track; tasks in one lane run one after another in that w
 | T083 | dd-evals | opus/high | T004, T082 | yes | Fix-eval metrics and trajectory logging |
 | T084 | dd-evals | opus/high | T004, T076, T082, T085 | yes | Ablation runner |
 | T097 | dd-web | sonnet/medium | T004, T051, T052, T058, T062, T063, T064, T075, T091, T092, T093, T094, T095, T096 | yes | Browser smoke tests and phone-width layout |
+| T104 | dd-ops | sonnet/medium | T005, T062, T082, T100 | yes | Dogfood scan in CI (and the eval-fix smoke gate, see T104) |
 
 ### Wave 10 (3 tasks)
 
@@ -277,6 +278,7 @@ Lanes (one worktree per track; tasks in one lane run one after another in that w
 - T097 (web) -> T075 (agents)
 - T101 (ops) -> T090 (web)
 - T104 (ops) -> T062 (platform)
+- T104 (ops) -> T082 (evals), for the eval-fix smoke gate in CI
 - T105 (ops) -> T030 (bench)
 - T106 (ops) -> T062 (platform)
 - T107 (ops) -> T081 (evals)

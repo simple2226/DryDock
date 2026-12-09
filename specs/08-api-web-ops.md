@@ -21,7 +21,7 @@ Source: `specs/_seed.md` §3, §11, §12, §13. Surface is frozen in `specs/02-c
   *Verify:* readyz test with Mongo stopped returns 503.
 - **REQ-API-009** — All errors use RFC 9457 `application/problem+json` with `type`, `title`, `status`, `detail`, and `instance`.
   *Verify:* every error path in the test suite asserts the content type.
-- **REQ-API-010** — Lists are cursor-based with a maximum page size of 100. A `limit` above 100 is clamped to 100 and the response says so.
+- **REQ-API-010** — Lists are cursor-based with a maximum page size of 100. A `limit` above 100 is rejected with `422` as `application/problem+json`; it is not clamped. This matches `maximum: 100` in `openapi.yaml`.
   *Verify:* pagination tests across 250 records.
 - **REQ-API-011** — Every query filters by `owner_id` (REQ-SEC-006), except the two public endpoints in REQ-API-006 and REQ-API-007.
   *Verify:* cross-user tests.
