@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Spec phase complete, with review amendments applied. Next: T001 (wave 0), then T002, T003 and T005 (wave 1), then T004 to tag `contracts-v1`.
+Wave 0 done and `contracts-v1` tagged (commit `6e272ff`). Next: Wave 1 remaining (T100), then Wave 2 (T102), then Wave 3 tracks (see `specs/tasks/README.md`).
 
 ## Done
 - [x] Step 1 — repo bootstrap
@@ -10,6 +10,11 @@ Spec phase complete, with review amendments applied. Next: T001 (wave 0), then T
 - [x] Step 2 — specs `00`–`08` and `02-contracts/` (commit `docs(specs): v1`)
 - [x] Step 3 — ADR-001 to ADR-015 (commit `docs(adr): 001-015`)
 - [x] Step 4 — 80 task files, index and waves in `specs/tasks/README.md` (commit `docs(tasks): v1`)
+- [x] T001 scaffold and tooling (`aaf97ba`, cross-platform fix `dd099c2`)
+- [x] T002 contract schema tests (`fa657ff`)
+- [x] T003 OpenAPI contract tests (`a0563a4`)
+- [x] T005 CI guards and boundaries (`8823b40`)
+- [x] T004 engine type stubs, tag `contracts-v1` (`6e272ff`)
 
 ## Spec counts
 - REQs defined: 172 (PRD 15, ARCH 15, ENG 25, DSL 12, AGT 30, EVAL 32, SEC 14, API 11, WEB 11, OPS 7). REQ-AGT-019 was removed with the approval interrupt.
@@ -17,7 +22,7 @@ Spec phase complete, with review amendments applied. Next: T001 (wave 0), then T
 - Tasks: 80 (engine 20, platform 14, ops 13, bench 10, agents 7, evals 8, web 8). Dependency layers: 11 (0–10), down from 15 after the dependency review. Critical path: 11 tasks, T001 → T002 → T004 → T030 → T032 → T035 → T036 → T037 → T082 → T083 → T086. MVP: 75 of 80.
 
 ## In progress
-- Nothing. Spec phase is closed; implementation starts at Wave 0.
+- Wave 0 is complete. Open items: T100 (Wave 1) and T102 (Wave 2) have not started; the CI `eval-fix` smoke gate from REQ-OPS-005 is not yet placed in any task (flagged in T005).
 
 ## Blocked / open questions
 - **Bench database (T033, ADR-014):** resolved in review. vulnshop uses Motor on purpose, so `mongomock-motor` fits. T033 still has to confirm it runs the suite; the fallback is a Mongo container with no egress.
@@ -56,3 +61,4 @@ Spec phase complete, with review amendments applied. Next: T001 (wave 0), then T
 | Date/time (IST) | Session name | Task | Outcome |
 |---|---|---|---|
 | 2026-12-09 | specs-phase | Steps 1–5: contradiction check, specs v1, ADR 001–015, tasks v1, progress | Spec phase complete; 173 REQs, 80 tasks, 15 waves; triage contradiction resolved |
+| 2026-12-09 | build-wave-0 | T001, T002, T003, T005, T004; hooks and CLAUDE.md v1 | Wave 0 done; `contracts-v1` tagged at 6e272ff; pushed main and tag |
