@@ -14,8 +14,16 @@ permissions:
 jobs:
   lint-and-types:
     runs-on: ubuntu-latest
+    services:
+      mongo: # db tests run against a real MongoDB (ADR-014)
+        image: mongo:7
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping: 1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       CI: "true" # a missing make fails the scaffold tests instead of skipping them
+      MONGO_URL: mongodb://localhost:27017
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -26,6 +34,13 @@ jobs:
   unit-tests:
     needs: lint-and-types
     runs-on: ubuntu-latest
+    services:
+      mongo: # db tests run against a real MongoDB (ADR-014)
+        image: mongo:7
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping: 1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -33,6 +48,7 @@ jobs:
       - run: make test
         env:
           CI: "true"
+          MONGO_URL: mongodb://localhost:27017
 
   eval-detect:
     needs: unit-tests
