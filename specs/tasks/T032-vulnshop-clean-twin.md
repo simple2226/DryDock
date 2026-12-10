@@ -1,5 +1,5 @@
 # T032 — Clean twin: vulnshop-clean
-Status: todo
+Status: done
 Spec: specs/06-evals.md (REQ-EVAL-002); seed §9.1
 Depends on: T004, T030
 Track: bench
@@ -10,10 +10,10 @@ Touches: bench/vulnshop-clean/
 Produce the same app with every vulnerability fixed. Any engine finding on it is a false positive.
 
 ## Acceptance
-- [ ] Same file layout and route list as `vulnshop` (REQ-EVAL-002)
-- [ ] Every seeded vulnerability is fixed in the same place (REQ-EVAL-002)
-- [ ] The functional suite passes (REQ-EVAL-002)
-- [ ] Tests cite the REQ ids they prove
+- [x] Same file layout and route list as `vulnshop` (REQ-EVAL-002)
+- [x] Every seeded vulnerability is fixed in the same place (REQ-EVAL-002)
+- [x] The functional suite passes (REQ-EVAL-002)
+- [x] Tests cite the REQ ids they prove
 
 ## Check
 `cd bench/vulnshop-clean && uv run pytest tests/ -q`
