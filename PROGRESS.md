@@ -26,7 +26,7 @@ Wave 0 done and `contracts-v1` tagged (commit `6e272ff`). Next: Wave 1 remaining
 
 ## Blocked / open questions
 - **Bench database (T033, ADR-014):** resolved in review. vulnshop uses Motor on purpose, so `mongomock-motor` fits. T033 still has to confirm it runs the suite; the fallback is a Mongo container with no egress.
-- **LangGraph checkpointer class name (T073):** `langgraph-checkpoint-mongodb` is not verified against an installed package. Confirm before coding.
+- **LangGraph checkpointer class name (T073):** checked against the installed package (0.5.1): `langgraph-checkpoint-mongodb` ≥0.3 has no `AsyncMongoDBSaver`. Use `from langgraph.checkpoint.mongodb import MongoDBSaver`, which exposes the async methods (`aput`, `aget`, ...).
 - **DD-BUNDLE has no mutation template** (REQ-EVAL-008). Seeded cases only. Decide whether to add one.
 - **Deadline:** Thursday 10 December 2026, 23:59 IST. One day from when the spec phase closed. Seed "build order when time is tight" applies: extra rules (T027–T029), DD-HEADERS/DOCS (T023) and triage (T076) come last.
 

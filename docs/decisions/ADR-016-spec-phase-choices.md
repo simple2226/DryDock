@@ -2,7 +2,7 @@
 
 **Status:** Accepted · **Source:** choices made while writing `specs/00`–`08`; recorded after review
 
-The seed fixes the decisions in `specs/_seed.md`. The following four were not specified there. Each was a choice made during the spec phase, and each is recorded here so it can be revisited.
+The seed fixes the decisions in `specs/_seed.md`. The following five were not specified there. Each was a choice made during the spec phase, and each is recorded here so it can be revisited.
 
 ## 1. `llm_calls` retention: 90-day TTL
 **Decision:** `llm_calls` documents expire after 90 days via a TTL index (`expireAfterSeconds: 7776000`). REQ-OPS-007.
@@ -27,6 +27,9 @@ The seed fixes the decisions in `specs/_seed.md`. The following four were not sp
 **Context:** the seed uses "dismissed" in both the classification (§4.1) and the lifecycle (§7). Keeping them in one field would mix a detection result with a user action.
 **Alternatives:** one combined field with a larger enum. Harder to reason about in the engine, which has no notion of lifecycle.
 **Consequences:** the engine's output has no `state`; the API adds it. Dismissal is the one lifecycle event mirrored into `status`, so a query for dismissed findings can use either field, and the two agree. Nothing else is mirrored.
+
+## 5. `users` and `sessions` lookups are a third exception to owner scoping
+**Decision:** lookups of `users` (by `github_id` or `_id`) and `sessions` (by `token_hash`) are pre-auth: they establish the owner, so they carry no `owner_id` and are a third documented exception to REQ-API-011, alongside REQ-API-006 and REQ-API-007 (T050).
 
 ## Related removal
 The approval interrupt in the fix graph was removed during review. The graph ends at `finalize` or `give_up`. Its REQ and its job fields are gone from the specs.
