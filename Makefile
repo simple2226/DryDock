@@ -6,7 +6,7 @@ SHELL := sh
 
 PRODUCT := packages/engine packages/probe packages/common apps/api apps/worker
 
-.PHONY: setup check-fast check test test-contracts test-openapi test-engine bench-count bench-variants bench-labels eval-detect eval-fix ci-local up down
+.PHONY: setup check-fast check test test-contracts test-openapi test-engine bench-count test-bench-db bench-variants bench-labels eval-detect eval-fix ci-local up down
 
 # REQ-OPS-008: install the workspace.
 setup:
@@ -41,6 +41,13 @@ test-engine:
 # REQ-EVAL-001, REQ-EVAL-008, REQ-EVAL-010: vulnshop has 15 seeds across the 8 MVP rules.
 bench-count:
 	uv run python bench/vulnshop/count_seeds.py
+
+# REQ-EVAL-031: vulnshop's DB layer runs on mongomock-motor through its Motor client. Runs the
+# backend acceptance tests, vulnshop's functional suite and the whole clean twin (vulnshop's
+# exploit tests are left out: they fail on vulnshop by design).
+test-bench-db:
+	cd bench/vulnshop && uv run pytest tests/test_db_backend.py tests/test_functional.py -q
+	cd bench/vulnshop-clean && uv run pytest tests/ -q
 
 bench-variants:
 	@echo "bench-variants: not yet implemented (T036)"
