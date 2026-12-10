@@ -21,9 +21,17 @@ dev = [
     "import-linter>=2.17",
     "pytest-asyncio>=1.0",
 ]
+# ShipBench only (bench/vulnshop runs on Motor on purpose; REQ-EVAL-031). Product packages never
+# depend on these, so the REQ-ARCH-013 no-motor guard still holds for them.
+bench = [
+    "motor>=3.5",
+    "mongomock-motor>=0.0.34",
+    "pyjwt>=2.8",
+]
 
 [tool.uv]
 package = false
+default-groups = ["dev", "bench"]
 link-mode = "copy"
 
 [tool.uv.sources]
