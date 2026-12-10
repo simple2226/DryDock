@@ -166,3 +166,22 @@ def test_contract_dataclasses_are_frozen(cls: type) -> None:
     """REQ-ENG-001: the contract types are frozen dataclasses, so they cannot change after build."""
     assert dataclasses.is_dataclass(cls)
     assert cls.__dataclass_params__.frozen  # type: ignore[attr-defined]
+
+
+def test_cors_config_is_contracts_v2() -> None:
+    """REQ-ENG-006, REQ-ENG-017 (ADR-017, contracts-v2): `allow_origins` may be None (unknown),
+    and `origins_from_env` (default False) records an env-var default as the origin source."""
+    fields = {f.name: f for f in dataclasses.fields(types.CorsConfig)}
+    assert list(fields) == [
+        "file",
+        "lineno",
+        "allow_origins",
+        "allow_origin_regex",
+        "allow_credentials",
+        "origins_from_env",
+    ]
+    assert fields["allow_origins"].type == tuple[str, ...] | None
+    assert fields["origins_from_env"].default is False
+    unknown = types.CorsConfig("a.py", 1, None, None, None)
+    assert unknown.allow_origins is None and unknown.origins_from_env is False
+    assert "contracts-v2" in ENGINE_API.read_text(encoding="utf-8").splitlines()[0]

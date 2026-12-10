@@ -1,6 +1,8 @@
-# Contracts (contracts-v1)
+# Contracts (contracts-v2)
 
 Frozen interfaces. Code is written against these. Changing one needs an ADR in `docs/decisions/` and a version note here.
+
+Versions: contracts-v1 (T004, initial freeze); contracts-v2 (ADR-017: `CorsConfig.allow_origins` may be `None`, new `CorsConfig.origins_from_env`; only `engine-api.md` changed).
 
 | File | Governs |
 |---|---|

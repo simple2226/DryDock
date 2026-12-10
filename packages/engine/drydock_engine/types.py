@@ -1,6 +1,6 @@
-"""Frozen engine data types (contracts-v1).
+"""Frozen engine data types (contracts-v2).
 
-Stubs only: field names and types match specs/02-contracts/engine-api.md. Adding a field is a
+Field names and types match specs/02-contracts/engine-api.md (contracts-v2). Adding a field is a
 contract change (new ADR and a version bump).
 """
 
@@ -61,9 +61,10 @@ class Route:
 class CorsConfig:
     file: str
     lineno: int
-    allow_origins: tuple[str, ...]
+    allow_origins: tuple[str, ...] | None  # None when not a literal (unknown); () when not given
     allow_origin_regex: str | None
     allow_credentials: bool | None  # None when not a literal
+    origins_from_env: bool = False  # origins came from an env-var default (ADR-017)
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,4 +1,4 @@
-# Engine API (frozen at contracts-v1)
+# Engine API (frozen at contracts-v2)
 
 Python signatures for `packages/engine`. Pure: no IO, no network, no LLM calls (CLAUDE.md hard rule). Targets Python 3.12 with `from __future__ import annotations` omitted (PEP 695 generics are not used).
 
@@ -61,9 +61,10 @@ class Route:
 class CorsConfig:
     file: str
     lineno: int
-    allow_origins: tuple[str, ...]
+    allow_origins: tuple[str, ...] | None   # None when not a literal (unknown); () when not given
     allow_origin_regex: str | None
     allow_credentials: bool | None   # None when not a literal
+    origins_from_env: bool = False   # origins came from an env-var default, e.g. os.environ.get('CORS_ORIGINS', '*')
 
 
 @dataclass(frozen=True, slots=True)
@@ -160,3 +161,7 @@ class ConfigError(Exception):
 - The types above are the frozen interface. Adding a field is a contract change: new ADR and a version bump in this file.
 - `Finding` JSON, as written by `apps/worker`, must validate against `finding.schema.json` (REQ-ENG-012). `state` is not part of the engine output; the API adds it.
 - The engine imports nothing from `apps/`, `packages/probe` or the agents.
+
+## Versions
+- contracts-v1: initial freeze (T004).
+- contracts-v2: `CorsConfig.allow_origins` may be `None` (unknown) and `CorsConfig.origins_from_env` is added (ADR-017).

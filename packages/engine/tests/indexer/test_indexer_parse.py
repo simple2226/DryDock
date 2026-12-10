@@ -56,7 +56,7 @@ def test_non_python_files_are_ignored() -> None:
     assert index.diagnostics == ()
 
 
-ALLOWED_IMPORTS = {"ast", "re", "collections", "collections.abc", "dataclasses", "typing"}
+ALLOWED_IMPORTS = {"ast", "bisect", "re", "collections", "collections.abc", "dataclasses", "typing"}
 
 
 def test_indexer_imports_no_io_or_network_modules() -> None:
